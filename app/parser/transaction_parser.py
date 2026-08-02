@@ -160,6 +160,10 @@ def parse_transactions(file_path: str, mapping: dict = None) -> pd.DataFrame:
 
     clean_rows = []
     for _, row in df.iloc[header_row_idx + 1:].iterrows():
+        # Check if the row is completely empty (all cells are NaN or empty strings)
+        if all(pd.isna(x) or str(x).strip() == "" for x in row):
+            break
+
         def get_cell(row_data, idx):
             if idx is not None and idx < len(row_data):
                 return row_data.iloc[idx]
