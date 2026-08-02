@@ -111,39 +111,60 @@ def parse_transactions(file_path: str) -> pd.DataFrame:
     if ext not in [".xls", ".xlsx"]:
         raise ValueError(f"Unsupported file type: {ext}")
 
-    df = pd.read_excel(file_path)
-    df.columns = [c.strip().lower() for c in df.columns]
-    print(f"Found columns in Excel: {df.columns.tolist()}")
-    required_columns = {
-        "txn date",
-        "description",
-        "dr amount",
-        "cr amount",
-        "balance"
-    }
+    df = pd.read_excel(file_path, header=None)
+    header_row_idx = None
+    date_idx = desc_idx = dr_idx = cr_idx = bal_idx = None
 
-    missing = required_columns - set(df.columns)
-
-    if missing:
-        raise ValueError(f"Missing columns: {missing}")
-    
-    clean_rows = []
-    for _, row in df.iterrows():
-        txn_date = row["txn date"]
-        desc = row["description"]
-        dr = row["dr amount"]
-        cr = row["cr amount"]
-        balance = row["balance"]
-
+    for idx, row in df.iterrows():
+        cells = [str(x).strip().lower() if pd.notna(x) else "" for x in row]
         
-        if pd.notna(dr):
-            amount = dr
+        d_idx = next((i for i, c in enumerate(cells) if c in ["txn date", "date"]), None)
+        ds_idx = next((i for i, c in enumerate(cells) if c in ["description", "narration"]), None)
+        dr = next((i for i, c in enumerate(cells) if c in ["dr amount", "withdrawal amt.", "withdrawal amt", "withdrawal"]), None)
+        cr = next((i for i, c in enumerate(cells) if c in ["cr amount", "deposit amt.", "deposit amt", "deposit"]), None)
+        bal = next((i for i, c in enumerate(cells) if c in ["balance", "closing balance"]), None)
+
+        if d_idx is not None and ds_idx is not None and dr is not None and cr is not None and bal is not None:
+            header_row_idx = idx
+            date_idx, desc_idx, dr_idx, cr_idx, bal_idx = d_idx, ds_idx, dr, cr, bal
+            break
+
+    if header_row_idx is None:
+        raise ValueError("Could not find required columns (Date, Description/Narration, Debit/Withdrawal, Credit/Deposit, Balance) in Excel sheet")
+
+    clean_rows = []
+    for _, row in df.iloc[header_row_idx + 1:].iterrows():
+        txn_date = row.iloc[date_idx]
+        desc = row.iloc[desc_idx]
+        dr = row.iloc[dr_idx]
+        cr = row.iloc[cr_idx]
+        balance = row.iloc[bal_idx]
+
+        if pd.isna(txn_date) and pd.isna(desc):
+            continue
+
+        def clean_val(val):
+            if pd.isna(val):
+                return None
+            val_str = str(val).strip().replace(",", "")
+            if not val_str or val_str == "." or "***" in val_str:
+                return None
+            try:
+                return float(val_str)
+            except ValueError:
+                return None
+
+        dr_val = clean_val(dr)
+        cr_val = clean_val(cr)
+
+        if dr_val is not None and dr_val > 0:
+            amount = dr_val
             txn_type = "debit"
-        elif pd.notna(cr):
-            amount = cr
+        elif cr_val is not None and cr_val > 0:
+            amount = cr_val
             txn_type = "credit"
         else:
-            continue  # skip empty rows
+            continue
 
         try:
             txn_date = pd.to_datetime(txn_date, dayfirst=True)
@@ -151,11 +172,11 @@ def parse_transactions(file_path: str) -> pd.DataFrame:
             continue
 
         clean_rows.append({
-        "date": txn_date,
-        "description": str(desc).strip(),
-        "amount": float(amount),
-        "type": txn_type,
-        "balance": balance
+            "date": txn_date,
+            "description": str(desc).strip(),
+            "amount": float(amount),
+            "type": txn_type,
+            "balance": balance
         })
 
     return pd.DataFrame(clean_rows)

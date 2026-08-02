@@ -9,3 +9,4 @@ scikit-learn
 python-dotenv
 google-generativeai
 aiofiles
+xlrd>=2.0.1

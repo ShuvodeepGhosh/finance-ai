@@ -18,7 +18,7 @@ function App() {
   const [fileName, setFileName] = useState('');
   const [activeTab, setActiveTab] = useState<'dashboard' | 'transactions'>('dashboard');
   const [customCategories, setCustomCategories] = useState<string[]>([]);
-  
+
   // Real data state
   const [summaryData, setSummaryData] = useState<any>(null);
   const [trendData, setTrendData] = useState<any[]>([]);
@@ -33,15 +33,15 @@ function App() {
     }
   };
 
-  const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
-    ? 'http://localhost:8000' 
+  const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+    ? 'http://localhost:8000'
     : '';
 
   const handleUpload = async (file: File) => {
     setFileName(file.name);
     setLoading(true);
     setError(null);
-    
+
     const formData = new FormData();
     formData.append('file', file);
 
@@ -51,20 +51,20 @@ function App() {
           'Content-Type': 'multipart/form-data'
         }
       });
-      
+
       if (response.data.error) {
         setError(response.data.error);
         return;
       }
 
       const { summary, trendData, categoryData, transactions, insights } = response.data;
-      
+
       setSummaryData(summary);
       setTrendData(trendData);
       setCategoryData(categoryData);
       setTransactions(transactions);
       setInsights(insights);
-      
+
       setHasData(true);
     } catch (err: any) {
       setError(err.message || "Failed to upload and analyze the file.");
@@ -91,7 +91,7 @@ function App() {
       }
 
       const { summary, trendData, categoryData, transactions: newTxns, insights } = response.data;
-      
+
       setSummaryData(summary);
       setTrendData(trendData);
       setCategoryData(categoryData);
@@ -116,14 +116,14 @@ function App() {
               {activeTab === 'dashboard' ? 'Welcome back. Here is your financial summary.' : 'Manage, search, and categorize your transactions.'}
             </p>
           </div>
-          
+
           {hasData && (
             <div style={{ display: 'flex', gap: '1rem' }}>
-              <button 
+              <button
                 onClick={() => {
                   setHasData(false);
                   setActiveTab('dashboard');
-                }} 
+                }}
                 style={{ background: 'transparent', border: '1px solid var(--border-color)', color: 'var(--text-primary)', padding: '0.75rem 1.5rem', borderRadius: '8px', cursor: 'pointer', fontWeight: 500 }}
               >
                 Upload New
@@ -145,7 +145,7 @@ function App() {
         {!hasData ? (
           <div style={{ marginTop: '2rem', maxWidth: '800px', margin: '2rem auto', width: '100%' }}>
             <h2 style={{ textAlign: 'center', marginBottom: '2rem', color: 'var(--text-secondary)' }}>
-              Upload your bank statement to generate your dashboard
+              Upload your bank statement to generate your dashboard (Keep only the transactions, remove any extra text below or above the transactions)
             </h2>
             {loading ? (
               <div className="upload-card">
@@ -161,19 +161,19 @@ function App() {
             <div style={{ padding: '1rem', background: 'rgba(59, 130, 246, 0.1)', border: '1px solid rgba(59, 130, 246, 0.2)', borderRadius: '8px', color: 'var(--accent-color)', fontWeight: 500 }}>
               Showing analysis for: {fileName}
             </div>
-            
+
             {activeTab === 'dashboard' ? (
               /* DASHBOARD TAB CONTENT */
               <>
                 {summaryData && <SummaryCards data={summaryData} transactionsCount={transactions.length} />}
-                
+
                 <CategoryExpensesChart categoryData={categoryData} />
 
                 <div className="main-grid" style={{ opacity: recalculating ? 0.6 : 1, transition: 'opacity 0.2s ease-in-out' }}>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                     <CashFlowTrendChart trendData={trendData} />
                   </div>
-                  
+
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                     <AIInsights insights={insights} />
                   </div>
@@ -182,12 +182,12 @@ function App() {
             ) : (
               /* TRANSACTIONS REGISTRY TAB CONTENT */
               <div style={{ opacity: recalculating ? 0.6 : 1, transition: 'opacity 0.2s ease-in-out' }}>
-                <TransactionsTable 
-                  transactions={transactions} 
+                <TransactionsTable
+                  transactions={transactions}
                   customCategories={customCategories}
                   onAddCustomCategory={handleAddCustomCategory}
-                  onRecalculate={handleRecalculate} 
-                  recalculating={recalculating} 
+                  onRecalculate={handleRecalculate}
+                  recalculating={recalculating}
                 />
               </div>
             )}
