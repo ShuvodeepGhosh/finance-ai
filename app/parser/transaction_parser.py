@@ -98,7 +98,20 @@ def _parse_html_transactions(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(clean_rows)
 
 
-def parse_transactions(file_path: str) -> pd.DataFrame:
+def get_excel_preview(file_path: str, max_rows: int = 15) -> list:
+    _, ext = os.path.splitext(file_path)
+    ext = ext.lower()
+    if ext not in [".xls", ".xlsx"]:
+        raise ValueError(f"Unsupported file type: {ext}")
+    df = pd.read_excel(file_path, header=None)
+    preview_rows = []
+    for _, row in df.head(max_rows).iterrows():
+        row_list = ["" if pd.isna(x) else str(x).strip() for x in row]
+        preview_rows.append(row_list)
+    return preview_rows
+
+
+def parse_transactions(file_path: str, mapping: dict = None) -> pd.DataFrame:
     _, ext = os.path.splitext(file_path)
     ext = ext.lower()
 
@@ -112,33 +125,51 @@ def parse_transactions(file_path: str) -> pd.DataFrame:
         raise ValueError(f"Unsupported file type: {ext}")
 
     df = pd.read_excel(file_path, header=None)
-    header_row_idx = None
-    date_idx = desc_idx = dr_idx = cr_idx = bal_idx = None
-
-    for idx, row in df.iterrows():
-        cells = [str(x).strip().lower() if pd.notna(x) else "" for x in row]
+    
+    if mapping:
+        header_row_idx = mapping.get("header_row_idx", 0)
+        date_idx = mapping.get("date")
+        desc_idx = mapping.get("description")
+        dr_idx = mapping.get("debit")
+        cr_idx = mapping.get("credit")
+        bal_idx = mapping.get("balance")
         
-        d_idx = next((i for i, c in enumerate(cells) if c in ["txn date", "date"]), None)
-        ds_idx = next((i for i, c in enumerate(cells) if c in ["description", "narration"]), None)
-        dr = next((i for i, c in enumerate(cells) if c in ["dr amount", "withdrawal amt.", "withdrawal amt", "withdrawal"]), None)
-        cr = next((i for i, c in enumerate(cells) if c in ["cr amount", "deposit amt.", "deposit amt", "deposit"]), None)
-        bal = next((i for i, c in enumerate(cells) if c in ["balance", "closing balance"]), None)
+        # Verify indices
+        if any(idx is None for idx in [date_idx, desc_idx, dr_idx, cr_idx, bal_idx]):
+            raise ValueError("Invalid column mapping provided")
+    else:
+        header_row_idx = None
+        date_idx = desc_idx = dr_idx = cr_idx = bal_idx = None
 
-        if d_idx is not None and ds_idx is not None and dr is not None and cr is not None and bal is not None:
-            header_row_idx = idx
-            date_idx, desc_idx, dr_idx, cr_idx, bal_idx = d_idx, ds_idx, dr, cr, bal
-            break
+        for idx, row in df.iterrows():
+            cells = [str(x).strip().lower() if pd.notna(x) else "" for x in row]
+            
+            d_idx = next((i for i, c in enumerate(cells) if c in ["txn date", "date"]), None)
+            ds_idx = next((i for i, c in enumerate(cells) if c in ["description", "narration"]), None)
+            dr = next((i for i, c in enumerate(cells) if c in ["dr amount", "withdrawal amt.", "withdrawal amt", "withdrawal"]), None)
+            cr = next((i for i, c in enumerate(cells) if c in ["cr amount", "deposit amt.", "deposit amt", "deposit"]), None)
+            bal = next((i for i, c in enumerate(cells) if c in ["balance", "closing balance"]), None)
 
-    if header_row_idx is None:
-        raise ValueError("Could not find required columns (Date, Description/Narration, Debit/Withdrawal, Credit/Deposit, Balance) in Excel sheet")
+            if d_idx is not None and ds_idx is not None and dr is not None and cr is not None and bal is not None:
+                header_row_idx = idx
+                date_idx, desc_idx, dr_idx, cr_idx, bal_idx = d_idx, ds_idx, dr, cr, bal
+                break
+
+        if header_row_idx is None:
+            raise ValueError("Could not find required columns (Date, Description/Narration, Debit/Withdrawal, Credit/Deposit, Balance) in Excel sheet")
 
     clean_rows = []
     for _, row in df.iloc[header_row_idx + 1:].iterrows():
-        txn_date = row.iloc[date_idx]
-        desc = row.iloc[desc_idx]
-        dr = row.iloc[dr_idx]
-        cr = row.iloc[cr_idx]
-        balance = row.iloc[bal_idx]
+        def get_cell(row_data, idx):
+            if idx is not None and idx < len(row_data):
+                return row_data.iloc[idx]
+            return None
+
+        txn_date = get_cell(row, date_idx)
+        desc = get_cell(row, desc_idx)
+        dr = get_cell(row, dr_idx)
+        cr = get_cell(row, cr_idx)
+        balance = get_cell(row, bal_idx)
 
         if pd.isna(txn_date) and pd.isna(desc):
             continue
@@ -173,7 +204,7 @@ def parse_transactions(file_path: str) -> pd.DataFrame:
 
         clean_rows.append({
             "date": txn_date,
-            "description": str(desc).strip(),
+            "description": str(desc).strip() if pd.notna(desc) else "",
             "amount": float(amount),
             "type": txn_type,
             "balance": balance

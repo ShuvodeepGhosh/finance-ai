@@ -1,14 +1,16 @@
-from fastapi import FastAPI, UploadFile, File
+from fastapi import FastAPI, UploadFile, File, Form
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 import os
 import tempfile
 import pandas as pd
+import json
+import uuid
 from typing import Dict, Any, List, Optional
 from pydantic import BaseModel
 
-from parser.transaction_parser import parse_transactions
+from parser.transaction_parser import parse_transactions, get_excel_preview
 from categorizer.transaction_categorizer import categorize_transactions, categorize_by_merchant, update_merchant_category_rule
 from analytics.financial_metrics import calculate_basic_metrics, calculate_weekly_spending
 from analytics.financial_health import calculate_financial_metrics, category_spending
@@ -43,20 +45,68 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+UPLOAD_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "uploads")
+os.makedirs(UPLOAD_DIR, exist_ok=True)
+
 @app.post("/api/analyze")
-async def analyze_file(file: UploadFile = File(...)) -> Dict[str, Any]:
+async def analyze_file(
+    file: Optional[UploadFile] = File(None),
+    mapping: Optional[str] = Form(None),
+    temp_filename: Optional[str] = Form(None)
+) -> Dict[str, Any]:
     try:
-        # Create a temporary file to save the uploaded content
-        with tempfile.NamedTemporaryFile(delete=False, suffix=".xlsx") as temp_file:
-            contents = await file.read()
-            temp_file.write(contents)
-            temp_filepath = temp_file.name
+        parsed_mapping = None
+        if mapping:
+            parsed_mapping = json.loads(mapping)
+
+        # Determine file path to parse
+        if temp_filename:
+            # We are parsing a previously uploaded file using a custom mapping
+            # Ensure the file path is safe and in UPLOAD_DIR
+            safe_filename = os.path.basename(temp_filename)
+            temp_filepath = os.path.join(UPLOAD_DIR, safe_filename)
+            if not os.path.exists(temp_filepath):
+                raise ValueError("Uploaded file session expired or not found")
+        else:
+            if not file:
+                raise ValueError("No file uploaded")
+            
+            # Save uploaded content to a file in UPLOAD_DIR
+            ext = os.path.splitext(file.filename)[1] or ".xlsx"
+            unique_filename = f"{uuid.uuid4()}{ext}"
+            temp_filepath = os.path.join(UPLOAD_DIR, unique_filename)
+            
+            with open(temp_filepath, "wb") as f:
+                contents = await file.read()
+                f.write(contents)
 
         # Parse transactions
-        df = parse_transactions(temp_filepath)
-        
-        # Clean up temp file
-        os.remove(temp_filepath)
+        try:
+            df = parse_transactions(temp_filepath, mapping=parsed_mapping)
+        except ValueError as ve:
+            if "Could not find required columns" in str(ve) and not mapping:
+                try:
+                    preview = get_excel_preview(temp_filepath)
+                    return {
+                        "status": "MAPPING_REQUIRED",
+                        "preview_rows": preview,
+                        "temp_filename": os.path.basename(temp_filepath),
+                        "error": str(ve)
+                    }
+                except Exception:
+                    raise ve
+            # Cleanup temp file on failure if we are not requesting mapping
+            try:
+                os.remove(temp_filepath)
+            except Exception:
+                pass
+            raise ve
+
+        # Clean up file once successfully parsed
+        try:
+            os.remove(temp_filepath)
+        except Exception:
+            pass
 
         # Enhance data
         df["merchant"] = df["description"].apply(extract_merchant)
