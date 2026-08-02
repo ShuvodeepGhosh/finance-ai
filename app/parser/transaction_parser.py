@@ -98,7 +98,7 @@ def _parse_html_transactions(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(clean_rows)
 
 
-def get_excel_preview(file_path: str, max_rows: int = 15) -> list:
+def get_excel_preview(file_path: str, max_rows: int = 50) -> list:
     _, ext = os.path.splitext(file_path)
     ext = ext.lower()
     if ext not in [".xls", ".xlsx"]:
