@@ -34,6 +34,7 @@ class RuleUpdate(BaseModel):
 class RecalculateRequest(BaseModel):
     transactions: List[TransactionItem]
     updateRules: Optional[List[RuleUpdate]] = None
+    disable_ai: Optional[bool] = False
 
 app = FastAPI()
 
@@ -52,7 +53,8 @@ os.makedirs(UPLOAD_DIR, exist_ok=True)
 async def analyze_file(
     file: Optional[UploadFile] = File(None),
     mapping: Optional[str] = Form(None),
-    temp_filename: Optional[str] = Form(None)
+    temp_filename: Optional[str] = Form(None),
+    disable_ai: Optional[bool] = Form(False)
 ) -> Dict[str, Any]:
     try:
         parsed_mapping = None
@@ -121,7 +123,10 @@ async def analyze_file(
         weekly_spending = calculate_weekly_spending(df)
         
         # Generate AI Advice
-        ai_advice = generate_ai_advice(metrics, categories)
+        if not disable_ai:
+            ai_advice = generate_ai_advice(metrics, categories)
+        else:
+            ai_advice = ""
 
         # Prepare transactions for frontend
         frontend_transactions = []
@@ -203,7 +208,10 @@ async def recalculate_transactions(request: RecalculateRequest) -> Dict[str, Any
         weekly_spending = calculate_weekly_spending(df)
 
         # 4. Generate AI advice
-        ai_advice = generate_ai_advice(metrics, categories)
+        if not request.disable_ai:
+            ai_advice = generate_ai_advice(metrics, categories)
+        else:
+            ai_advice = ""
 
         # 5. Format outputs
         category_data = [{"name": k, "value": v} for k, v in categories.items()]

@@ -40,6 +40,8 @@ function App() {
     balance: -1
   });
 
+  const [enableAI, setEnableAI] = useState(true);
+
   const handleAddCustomCategory = (newCat: string) => {
     if (newCat && !customCategories.includes(newCat)) {
       setCustomCategories(prev => [...prev, newCat]);
@@ -58,6 +60,7 @@ function App() {
 
     const formData = new FormData();
     formData.append('file', file);
+    formData.append('disable_ai', (!enableAI).toString());
 
     try {
       const response = await axios.post(`${API_BASE}/api/analyze`, formData, {
@@ -118,6 +121,7 @@ function App() {
 
     const formData = new FormData();
     formData.append('temp_filename', tempFilename);
+    formData.append('disable_ai', (!enableAI).toString());
     formData.append('mapping', JSON.stringify({
       header_row_idx: selectedHeaderRow,
       date,
@@ -158,14 +162,17 @@ function App() {
 
   const handleRecalculate = async (
     updatedTransactions: Transaction[],
-    rulesToUpdate?: { merchant: string; category: string }[]
+    rulesToUpdate?: { merchant: string; category: string }[],
+    overrideEnableAI?: boolean
   ) => {
     setRecalculating(true);
     setError(null);
+    const aiVal = overrideEnableAI !== undefined ? overrideEnableAI : enableAI;
     try {
       const response = await axios.post(`${API_BASE}/api/recalculate`, {
         transactions: updatedTransactions,
-        updateRules: rulesToUpdate
+        updateRules: rulesToUpdate,
+        disable_ai: !aiVal
       });
 
       if (response.data.error) {
@@ -347,7 +354,20 @@ function App() {
           </div>
 
           {hasData && (
-            <div style={{ display: 'flex', gap: '1rem' }}>
+            <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }} className="no-print">
+              <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', color: 'var(--text-secondary)', fontWeight: 500 }}>
+                <input 
+                  type="checkbox" 
+                  checked={enableAI} 
+                  onChange={async (e) => {
+                    const val = e.target.checked;
+                    setEnableAI(val);
+                    handleRecalculate(transactions, undefined, val);
+                  }} 
+                  style={{ width: '16px', height: '16px', cursor: 'pointer' }}
+                />
+                AI Insights
+              </label>
               <button
                 onClick={() => {
                   setHasData(false);
@@ -358,9 +378,9 @@ function App() {
               >
                 Upload New
               </button>
-              <button className="btn">
+              <button className="btn" onClick={() => window.print()}>
                 <Download size={18} />
-                Export Report
+                Export PDF
               </button>
             </div>
           )}
@@ -377,6 +397,19 @@ function App() {
             <h2 style={{ textAlign: 'center', marginBottom: '2rem', color: 'var(--text-secondary)' }}>
               Upload your bank statement to generate your dashboard (Keep only the transactions, remove any extra text below or above the transactions)
             </h2>
+            {!loading && (
+              <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.5rem' }}>
+                <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', color: 'var(--text-secondary)', fontWeight: 500 }}>
+                  <input 
+                    type="checkbox" 
+                    checked={enableAI} 
+                    onChange={(e) => setEnableAI(e.target.checked)} 
+                    style={{ width: '18px', height: '18px', cursor: 'pointer' }}
+                  />
+                  Enable AI Insights (Gemini)
+                </label>
+              </div>
+            )}
             {loading ? (
               <div className="upload-card">
                 <div style={{ fontSize: '1.2rem', fontWeight: 500, color: 'var(--text-primary)' }}>Analyzing statement with AI...</div>

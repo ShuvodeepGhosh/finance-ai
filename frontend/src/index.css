@@ -551,4 +551,100 @@ body {
   }
 }
 
+@media print {
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* Hide navigation, sidebar, topbar, buttons, and other interactive elements */
+  .sidebar,
+  .topbar,
+  .sidebar-overlay,
+  .no-print,
+  button,
+  select,
+  input,
+  .pagination,
+  .bulk-actions,
+  .filters,
+  .menu-toggle-btn,
+  .add-category-btn,
+  .add-category-form,
+  .btn,
+  .upload-card {
+    display: none !important;
+  }
+
+  /* Make main content full width and remove scrollbars */
+  .app-layout {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .main-content {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: transparent !important;
+  }
+
+  .dashboard-container {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+  }
+
+  /* Reset card shadows and borders for clean paper print */
+  .glass-panel {
+    background: #ffffff !important;
+    border: 1px solid #cccccc !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+  }
+
+  /* Optimize main grid for printing (avoid overlapping columns) */
+  .main-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+
+  /* Optimize charts for printing */
+  .chart-container,
+  .recharts-responsive-container {
+    page-break-inside: avoid;
+    max-height: 350px !important;
+  }
+
+  /* Transaction table print styling */
+  .transactions-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    page-break-inside: auto;
+  }
+
+  .transactions-table tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+
+  .transactions-table th, 
+  .transactions-table td {
+    border: 1px solid #dddddd !important;
+    padding: 8px !important;
+    font-size: 11px !important;
+  }
+}
+
 
