@@ -57,3 +57,38 @@ def categorize_by_merchant(df):
     df["category"] = df["merchant"].apply(get_category)
 
     return df
+
+def update_merchant_category_rule(merchant: str, category: str):
+    import os
+    rules = {}
+    if os.path.exists(RULE_FILE):
+        try:
+            rules_df = pd.read_csv(RULE_FILE)
+            rules = dict(zip(rules_df["merchant"].str.strip(), rules_df["category"].str.strip()))
+        except Exception as e:
+            print(f"Error loading existing rules: {e}")
+
+    # Standardize merchant keys to lowercase / strip
+    # Keep original case for rules mapping but compare case-insensitively or match the format
+    m_clean = merchant.strip()
+    # We find if there is a case-insensitive match in existing rules, delete/replace it
+    m_lower = m_clean.lower()
+    matching_key = None
+    for k in rules:
+        if k.lower() == m_lower:
+            matching_key = k
+            break
+    
+    if matching_key:
+        rules[matching_key] = category.strip()
+    else:
+        rules[m_clean] = category.strip()
+
+    try:
+        # Ensure parent directories exist
+        os.makedirs(os.path.dirname(RULE_FILE), exist_ok=True)
+        new_df = pd.DataFrame(list(rules.items()), columns=["merchant", "category"])
+        new_df.to_csv(RULE_FILE, index=False)
+        print(f"Updated rule: {m_clean} -> {category}")
+    except Exception as e:
+        print(f"Error writing rules: {e}")

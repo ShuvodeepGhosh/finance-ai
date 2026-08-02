@@ -1,0 +1,139 @@
+import React from 'react';
+import {
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+  PieChart,
+  Pie,
+  Cell
+} from 'recharts';
+
+export interface IncomeExpenseData {
+  month: string;
+  income: number;
+  expense: number;
+}
+
+export interface CategoryData {
+  name: string;
+  value: number;
+}
+
+const COLORS = ['#3182ce', '#38a169', '#dd6b20', '#e53e3e', '#805ad5', '#319795', '#b7791f', '#d53f8c'];
+
+const CustomTooltip = ({ active, payload, label }: any) => {
+  if (active && payload && payload.length) {
+    return (
+      <div className="glass-panel" style={{ padding: '10px', background: '#ffffff', border: '1px solid var(--border-color)', color: 'var(--text-primary)' }}>
+        <p style={{ margin: 0, fontWeight: 600 }}>{label || payload[0].name}</p>
+        {payload.map((p: any, idx: number) => (
+          <p key={idx} style={{ margin: 0, color: p.color || p.fill }}>
+            {p.name}: ₹{new Intl.NumberFormat('en-IN').format(p.value)}
+          </p>
+        ))}
+      </div>
+    );
+  }
+  return null;
+};
+
+export function CategoryExpensesChart({ categoryData }: { categoryData: CategoryData[] }) {
+  const totalExpenses = categoryData.reduce((sum, item) => sum + item.value, 0);
+
+  return (
+    <div className="glass-panel chart-card" style={{ minHeight: 'auto', padding: '1.5rem' }}>
+      <h3 className="chart-title" style={{ marginBottom: '1.5rem', fontSize: '1.1rem', fontWeight: 600 }}>Spending by Category</h3>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-around', flexWrap: 'wrap', gap: '2rem' }}>
+        <div style={{ width: '220px', height: '220px', position: 'relative' }}>
+          <ResponsiveContainer width="100%" height="100%">
+            <PieChart>
+              <Pie
+                data={categoryData}
+                cx="50%"
+                cy="50%"
+                innerRadius={65}
+                outerRadius={95}
+                paddingAngle={4}
+                dataKey="value"
+                stroke="none"
+              >
+                {categoryData.map((entry, index) => (
+                  <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                ))}
+              </Pie>
+              <Tooltip content={<CustomTooltip />} />
+            </PieChart>
+          </ResponsiveContainer>
+        </div>
+        
+        <div style={{ flex: 1, minWidth: '280px', maxHeight: '220px', overflowY: 'auto' }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
+            <thead>
+              <tr style={{ borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
+                <th style={{ padding: '0.5rem 0', textAlign: 'left', fontWeight: 500 }}>Category</th>
+                <th style={{ padding: '0.5rem 0', textAlign: 'right', fontWeight: 500 }}>Amount</th>
+                <th style={{ padding: '0.5rem 0', textAlign: 'right', fontWeight: 500, paddingLeft: '1rem' }}>Percentage</th>
+              </tr>
+            </thead>
+            <tbody>
+              {categoryData.map((entry, index) => {
+                const color = COLORS[index % COLORS.length];
+                const pct = totalExpenses > 0 ? ((entry.value / totalExpenses) * 100).toFixed(1) : '0.0';
+                return (
+                  <tr key={entry.name} style={{ borderBottom: '1px solid var(--border-color)' }}>
+                    <td style={{ padding: '0.5rem 0', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                      <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: color, display: 'inline-block' }}></span>
+                      <span style={{ fontWeight: 500, color: 'var(--text-primary)' }}>{entry.name}</span>
+                    </td>
+                    <td style={{ padding: '0.5rem 0', textAlign: 'right', color: 'var(--text-primary)', fontWeight: 500 }}>
+                      ₹{new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(entry.value)}
+                    </td>
+                    <td style={{ padding: '0.5rem 0', textAlign: 'right', color: 'var(--text-secondary)', paddingLeft: '1rem', fontWeight: 600 }}>
+                      {pct}%
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function CashFlowTrendChart({ trendData }: { trendData: IncomeExpenseData[] }) {
+  return (
+    <div className="glass-panel chart-card" style={{ padding: '1.5rem' }}>
+      <h3 className="chart-title" style={{ fontSize: '1.1rem', fontWeight: 600 }}>Cash Flow Trend</h3>
+      <div className="chart-container" style={{ minHeight: 300 }}>
+        <ResponsiveContainer width="100%" height="100%">
+          <AreaChart data={trendData} margin={{ top: 15, right: 10, left: -20, bottom: 0 }}>
+            <defs>
+              <linearGradient id="colorIncome" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="5%" stopColor="var(--accent-color)" stopOpacity={0.2}/>
+                <stop offset="95%" stopColor="var(--accent-color)" stopOpacity={0}/>
+              </linearGradient>
+              <linearGradient id="colorExpense" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="5%" stopColor="var(--danger-color)" stopOpacity={0.2}/>
+                <stop offset="95%" stopColor="var(--danger-color)" stopOpacity={0}/>
+              </linearGradient>
+            </defs>
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--border-color)" vertical={false} />
+            <XAxis dataKey="month" stroke="var(--text-secondary)" tick={{ fill: 'var(--text-secondary)' }} axisLine={false} tickLine={false} />
+            <YAxis stroke="var(--text-secondary)" tick={{ fill: 'var(--text-secondary)' }} axisLine={false} tickLine={false} />
+            <Tooltip content={<CustomTooltip />} />
+            <Legend wrapperStyle={{ paddingTop: '20px' }} />
+            <Area type="monotone" dataKey="income" name="Income" stroke="var(--accent-color)" fillOpacity={1} fill="url(#colorIncome)" strokeWidth={2} />
+            <Area type="monotone" dataKey="expense" name="Expense" stroke="var(--danger-color)" fillOpacity={1} fill="url(#colorExpense)" strokeWidth={2} />
+          </AreaChart>
+        </ResponsiveContainer>
+      </div>
+    </div>
+  );
+}

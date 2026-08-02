@@ -1,270 +1,286 @@
 date,description,amount,type,balance,merchant,transaction_id,category
-2026-01-31,UPI/CR/000635119414/SHUVODEE/HDFC/9775000755@upi/N,40000.0,credit,100572.36 Cr.,shuvodee,893b6ebf80,Others
-2026-01-31,UPI/DR/639886536470/Google I/UTIB/gpay-tv-interne/,592.9,debit,60572.36 Cr.,google i,c135fe5bd5,Subscriptions
-2026-01-31,UPI/DR/603111853005/RABI SHA/YESB/paytmqr5eekkf@p/,20.0,debit,61165.26 Cr.,rabi sha,5d53d0dd2c,Others
-2026-01-31,UPI/DR/603170297426/indranic/BARB/indranicnd@okic/,68.0,debit,61185.26 Cr.,indranic,58c78077a4,Food
-2026-01-31,UPI/DR/603104439573/Indian R/SBIN/bdpg2.iruts@sbi/,63.05,debit,61253.26 Cr.,indian r,75a146127b,Transport
-2026-01-31,UPI/DR/603148199265/TARUN GH/YESB/paytmqr6rvsyc@p/,46.0,debit,61316.31 Cr.,tarun gh,a5b303bd7a,Tea and ciggaretts
-2026-01-31,UPI/CR/117927722762/SRABANI/HDFC/srabanisarkar09/U,305.0,credit,61362.31 Cr.,srabani,a756b1388f,Personal expenses
-2026-01-31,UPI/DR/603110875666/RANJIT R/BKID/8697112018@ybl/U,150.0,debit,61057.31 Cr.,ranjit r,790b6549fb,Others
-2026-01-30,UPI/DR/603049975374/sanjibn9/PUNB/sanjibn913-4@ok/,250.0,debit,61207.31 Cr.,sanjibn9,75fa9a28dc,Others
-2026-01-30,UPI/DR/603082953555/AISHWARY/HDFC/6297253978@axl/U,160.0,debit,61457.31 Cr.,aishwary,17fd705910,Food
-2026-01-30,UPI/CR/603033355882/AISHWARY/HDFC/aishwarya.roy2k/,100.0,credit,61617.31 Cr.,aishwary,742781d4b4,Food
-2026-01-30,UPI/DR/603034970788/SOFTY WO/YESB/q964733333@ybl/U,315.0,debit,61517.31 Cr.,softy wo,40653dbc98,Others
-2026-01-30,UPI/DR/603027221762/SOMA MAJ/YESB/paytmqr6m8pjo@p/,11.0,debit,61832.31 Cr.,soma maj,9b8d85fb45,Tea and ciggaretts
-2026-01-30,UPI/DR/603016690995/PRITAM H/PUNB/q636810816@ybl/U,200.0,debit,61843.31 Cr.,pritam h,70d2722f09,Others
-2026-01-30,UPI/DR/603002161406/SOMA MAJ/YESB/paytmqr6qlhmj@p/,36.0,debit,62043.31 Cr.,soma maj,6037d44feb,Tea and ciggaretts
-2026-01-30,UPI/DR/603088181430/MOHAN LA/YESB/q513406998@ybl/U,36.0,debit,62079.31 Cr.,mohan la,f96a5d2084,Tea and ciggaretts
-2026-01-30,UPI/DR/603082280068/MOHAN LA/YESB/q513406998@ybl/U,16.0,debit,62115.31 Cr.,mohan la,d970f9d433,Tea and ciggaretts
-2026-01-29,UPI/DR/102573211612/ZOMATO/HDFC/payzomato@hdfcb/Co,187.6,debit,62131.31 Cr.,zomato,11c1ebdf30,Food
-2026-01-29,UPI/DR/602961029444/MOHAN LA/YESB/q513406998@ybl/U,42.0,debit,62318.91 Cr.,mohan la,f6d806e9df,Tea and ciggaretts
-2026-01-29,UPI/CR/639562511480/INDRANI/BARB/indranicnd@okic/U,15.0,credit,62360.91 Cr.,indrani,e599bf7b03,Others
-2026-01-29,UPI/DR/639501112717/Dharmraj/AIRP/8697958298@ybl/U,45.0,debit,62345.91 Cr.,dharmraj,9af564bd44,Others
-2026-01-29,UPI/DR/639523725392/MOHAN LA/YESB/q740153261@ybl/U,36.0,debit,62390.91 Cr.,mohan la,b317552318,Tea and ciggaretts
-2026-01-29,UPI/DR/602938566430/MOHAN LA/YESB/q776931354@ybl/U,16.0,debit,62426.91 Cr.,mohan la,fafcd8d2a4,Tea and ciggaretts
-2026-01-29,UPI/DR/602936728652/SUBHO MI/YESB/paytmqr5vj0y9@p/,11.0,debit,62442.91 Cr.,subho mi,7514eaf540,Tea and ciggaretts
-2026-01-28,UPI/DR/602856775689/SUSHANTA/AIRP/sandipdas.raj@y/,80.0,debit,62453.91 Cr.,sushanta,0b5d89879b,Others
-2026-01-28,UPI/DR/602820765640/UBER IND/HDFC/uber1.rzp@hdfcb/,44.7,debit,62533.91 Cr.,uber ind,21444c03e8,Transport
-2026-01-28,UPI/DR/602817141205/MOHAN LA/YESB/q513406998@ybl/U,18.0,debit,62578.61 Cr.,mohan la,e580c6ce50,Tea and ciggaretts
-2026-01-28,UPI/DR/602889834101/ANIRBAN/UTIB/9800487806-2@ib/U,64.0,debit,62596.61 Cr.,anirban,d86ab3a917,Others
-2026-01-28,UPI/DR/602895123035/ARJUN MA/YESB/q556058586@ybl/U,36.0,debit,62660.61 Cr.,arjun ma,0c08d3aa41,Others
-2026-01-28,UPI/DR/602896135118/AISHWARY/HDFC/6297253978@axl/U,60.0,debit,62696.61 Cr.,aishwary,445b6a09ae,Food
-2026-01-28,UPI/DR/602881921540/MOHAN LA/YESB/q513406998@ybl/U,36.0,debit,62756.61 Cr.,mohan la,3a5ced280b,Tea and ciggaretts
-2026-01-28,UPI/DR/602819917571/MOHAN LA/YESB/q804212857@ybl/U,21.0,debit,62792.61 Cr.,mohan la,646393d8f3,Tea and ciggaretts
-2026-01-28,UPI/DR/602890913939/SUBHO MI/YESB/paytmqr5vj0y9@p/,11.0,debit,62813.61 Cr.,subho mi,fa5133a71a,Tea and ciggaretts
-2026-01-27,UPI/DR/602771038791/SUBHO MI/YESB/paytmqr5vj0y9@p/,11.0,debit,62824.61 Cr.,subho mi,80eedf8584,Tea and ciggaretts
-2026-01-27,UPI/DR/602759723780/prasenji/PUNB/prasenjit.m10-1/,60.0,debit,62835.61 Cr.,prasenji,dc31181bc9,Others
-2026-01-27,UPI/DR/602762282590/SOMA MAJ/YESB/paytmqr6m8pjo@p/,196.0,debit,62895.61 Cr.,soma maj,43d15f99f0,Tea and ciggaretts
-2026-01-27,UPI/DR/639357161632/Ujjal  S/SBIN/7ujjal@ybl/UPI,770.0,debit,63091.61 Cr.,ujjal  s,98a06f5cd0,Others
-2026-01-27,UPI/DR/639357464214/SAYAK  M/SBIN/sayak2000mondal/,50.0,debit,63861.61 Cr.,sayak  m,0a382d282c,Others
-2026-01-27,UPI/DR/602726822521/MOHAN LA/YESB/q513406998@ybl/U,36.0,debit,63911.61 Cr.,mohan la,a1982cc25f,Tea and ciggaretts
-2026-01-27,UPI/DR/602717445044/AAMAR KO/HDFC/aamarkolkatamet/,28.5,debit,63947.61 Cr.,aamar ko,4814e94100,Transport
-2026-01-27,UPI/DR/602714457048/SWAPAN S/YESB/q044674232@ybl/U,11.0,debit,63976.11 Cr.,swapan s,6ddc6fdee1,Others
-2026-01-27,UPI/DR/602714368433/Indian R/SBIN/bdpg2.iruts@sbi/,48.5,debit,63987.11 Cr.,indian r,ba651060d1,Transport
-2026-01-26,UPI/DR/602692578266/KAUSTAV/YESB/q964228219@ybl/UP,36.0,debit,64035.61 Cr.,kaustav,592c56cc38,Others
-2026-01-26,UPI/DR/602685093658/Rapido/YESB/paytm-76881028@/UP,23.0,debit,64071.61 Cr.,rapido,e95ea4a9d1,Transport
-2026-01-26,UPI/DR/602682791045/SWAPAN/SBIN/sri.swapanbiswa/UP,700.0,debit,64094.61 Cr.,swapan,d799409e70,Others
-2026-01-26,UPI/DR/602607583502/SK INZAM/SBIN/skinzamamulhaqu/,33.0,debit,64794.61 Cr.,sk inzam,1d26ce0e95,Others
-2026-01-26,ACH/BD- UTIMF SMS/38897,1000.0,debit,64827.61 Cr.,ach/bd- utimf,d9a6f2c63c,Others
-2026-01-26,UPI/DR/602654138054/Indian R/SBIN/bdpg2.iruts@sbi/,72.75,debit,65827.61 Cr.,indian r,b013b7ab26,Transport
-2026-01-26,UPI/DR/602648236702/Indian R/SBIN/bdpg2.iruts@sbi/,87.3,debit,65900.36 Cr.,indian r,eb1d0b5159,Transport
-2026-01-26,UPI/CR/602695048336/UTTARAN/SBIN/sri.uttaranbisw/U,80.0,credit,65987.66 Cr.,uttaran,383debd846,Others
-2026-01-25,UPI/DR/602528965795/Rajesh K/INDB/im.201030939834/,160.0,debit,65907.66 Cr.,rajesh k,64df02df3f,Others
-2026-01-25,UPI/CR/602543221646/UTTARAN/SBIN/sri.uttaranbisw/U,55.0,credit,66067.66 Cr.,uttaran,270b1253f5,Others
-2026-01-25,UPI/DR/602557120838/Savita D/YESB/q521891882@ybl/U,210.0,debit,66012.66 Cr.,savita d,92f40fe6ca,Others
-2026-01-25,UPI/DR/639130689258/MUCHKUND/YESB/q021544940@ybl/U,60.0,debit,66222.66 Cr.,muchkund,ef2cee710f,Others
-2026-01-25,UPI/CR/639110989928/UTTARAN/SBIN/sri.uttaranbisw/U,30.0,credit,66282.66 Cr.,uttaran,95fdae4e47,Others
-2026-01-25,UPI/DR/639162298626/RAJESH K/YESB/q536567943@ybl/U,40.0,debit,66252.66 Cr.,rajesh k,5418ef29aa,Others
-2026-01-25,UPI/DR/602524908342/UTTAM KU/UCBA/8987403650@axl/U,50.0,debit,66292.66 Cr.,uttam ku,752d6163b3,Others
-2026-01-25,UPI/DR/602539943555/UTTARAN/SBIN/sri.uttaranbisw/U,180.0,debit,66342.66 Cr.,uttaran,41bbb44a4c,Others
-2026-01-25,UPI/CR/602501113790/UTTARAN/SBIN/sri.uttaranbisw/U,30.0,credit,66522.66 Cr.,uttaran,75f6e8ac27,Others
-2026-01-24,UPI/DR/639046847290/MUCHKUND/YESB/q021544940@ybl/U,62.0,debit,66492.66 Cr.,muchkund,3c3dfd59e7,Others
-2026-01-24,UPI/DR/602477977591/UPENDRA/HDFC/vyapar.17401665/U,1080.0,debit,66554.66 Cr.,upendra,d48729330c,Others
-2026-01-24,UPI/DR/602458981582/RAJESH K/YESB/q536567943@ybl/U,40.0,debit,67634.66 Cr.,rajesh k,05e8224595,Others
-2026-01-24,UPI/DR/602458585206/RAJESH K/YESB/q536567943@ybl/U,21.0,debit,67674.66 Cr.,rajesh k,5d83a39bb0,Others
-2026-01-24,UPI/DR/602434161120/Indian R/SBIN/bdpg2.iruts@sbi/,160.05,debit,67695.66 Cr.,indian r,373540bdce,Transport
-2026-01-23,UPI/DR/602300261592/GAUTAM/SBIN/goutamjha8919@o/UP,54.0,debit,67855.71 Cr.,gautam,0b42112a2d,Others
-2026-01-23,UPI/DR/602313150563/Indian R/SBIN/bdpg2.iruts@sbi/,63.05,debit,67909.71 Cr.,indian r,536a5a0d80,Transport
-2026-01-23,UPI/DR/102529790967/ZOMATO/HDFC/payzomato@hdfcb/Co,136.58,debit,67972.76 Cr.,zomato,f66f5aa837,Food
-2026-01-23,UPI/DR/602311606788/SUBHO MI/YESB/paytmqr5vj0y9@p/,66.0,debit,68109.34 Cr.,subho mi,6d8f40cfe1,Tea and ciggaretts
-2026-01-23,UPI/DR/638997580872/SRABANI/SBIN/srabanisarkar09/U,65.0,debit,68175.34 Cr.,srabani,32d3f24113,Personal expenses
-2026-01-22,UPI/DR/638811366947/ANANYA G/PUNB/gananya.bdn@oks/,1500.0,debit,68240.34 Cr.,ananya g,e21317f6bb,Personal expenses
-2026-01-22,UPI/CR/117580501148/SRABANI/HDFC/srabanisarkar09/U,287.0,credit,69740.34 Cr.,srabani,b897781608,Personal expenses
-2026-01-22,UPI/DR/102525093542/ZOMATO/HDFC/payzomato@hdfcb/Co,665.0,debit,69453.34 Cr.,zomato,901edb254d,Food
-2026-01-22,UPI/DR/638894240534/SUBHANKA/BARB/subhankar.b232@/,85.0,debit,70118.34 Cr.,subhanka,8507a9b36a,Others
-2026-01-22,UPI/DR/638895943275/TAPAS MO/YESB/paytm.s1nz92p@p/,11.0,debit,70203.34 Cr.,tapas mo,93df9a3cdc,Others
-2026-01-22,UPI/DR/102524306201/Blinkit/HDFC/blinkit.rzp@hdf/P,219.0,debit,70214.34 Cr.,blinkit,f746bbd708,Others
-2026-01-22,UPI/DR/602276577756/SHOVON N/YESB/q222349550@ybl/U,17.0,debit,70433.34 Cr.,shovon n,636030c084,Others
-2026-01-22,UPI/DR/638828130311/PINTU KU/BKID/9088678486@ybl/U,60.0,debit,70450.34 Cr.,pintu ku,becae71564,Others
-2026-01-22,UPI/DR/602239325782/SOMA MAJ/YESB/paytmqr6m8pjo@p/,36.0,debit,70510.34 Cr.,soma maj,ad34d7730a,Tea and ciggaretts
-2026-01-22,UPI/DR/602232881404/SOMA MAJ/YESB/paytmqr6qlhmj@p/,11.0,debit,70546.34 Cr.,soma maj,97bef31101,Tea and ciggaretts
-2026-01-22,UPI/DR/602234093080/smonath1/IOBA/smonath198407mo/,10.0,debit,70557.34 Cr.,smonath1,b516f84c96,Others
-2026-01-21,UPI/DR/602124207784/Basanti/UTIB/gpay-1125188127/U,100.0,debit,70567.34 Cr.,basanti,f594d30d10,Others
-2026-01-21,UPI/DR/602144169945/KRISHNA/YESB/paytm.s1ip6os@p/U,37.0,debit,70667.34 Cr.,krishna,90ce829ab5,Others
-2026-01-21,UPI/DR/298780533614/Blinkit/YESB/paytm-blinkit@p/O,494.0,debit,70704.34 Cr.,blinkit,66ef7a15fd,Others
-2026-01-21,UPI/DR/117525352037/Aditya K/YESB/q598415937@ybl/U,42.0,debit,71198.34 Cr.,aditya k,aa55d9ea5b,Others
-2026-01-21,UPI/DR/602104643189/SOMA  MA/YESB/q211807367@ybl/U,36.0,debit,71240.34 Cr.,soma  ma,eb3dc4a9c3,Others
-2026-01-21,UPI/DR/602155217737/ANIRBAN/UTIB/9800487806-2@ib/U,10.0,debit,71276.34 Cr.,anirban,99c1f393c0,Others
-2026-01-21,UPI/DR/602197270876/MOHAN LA/YESB/q513406998@ybl/U,36.0,debit,71286.34 Cr.,mohan la,dfa87042b1,Tea and ciggaretts
-2026-01-21,UPI/DR/602188642360/SOMA MAJ/YESB/paytmqr6m8pjo@p/,11.0,debit,71322.34 Cr.,soma maj,39a11776bd,Tea and ciggaretts
-2026-01-20,UPI/DR/638653883862/BISWAJIT/YESB/paytmqr6ofc4k@p/,53.0,debit,71333.34 Cr.,biswajit,fb89735e3f,Tea and ciggaretts
-2026-01-20,UPI/DR/638632865763/KRISHNA/YESB/paytm.s1ip6os@p/U,29.0,debit,71386.34 Cr.,krishna,9643a788a2,Others
-2026-01-20,UPI/DR/638654172030/PARDIP/YESB/q418733966@ybl/UPI,18.0,debit,71415.34 Cr.,pardip,252b1c0c41,Others
-2026-01-20,UPI/DR/638681243667/Nescafe/YESB/paytm.s1p2jno@p/U,155.0,debit,71433.34 Cr.,nescafe,2faf31cbbd,Others
-2026-01-20,UPI/CR/117474084332/SRABANI/HDFC/srabanisarkar09/U,115.0,credit,71588.34 Cr.,srabani,b1d7da08e6,Personal expenses
-2026-01-20,UPI/DR/638689556745/Vikas Ch/YESB/paytm.s1thht7@p/,11.0,debit,71473.34 Cr.,vikas ch,3678901277,Others
-2026-01-20,UPI/DR/602045926898/MOHAN LA/YESB/q513406998@ybl/U,122.0,debit,71484.34 Cr.,mohan la,4513f36bb7,Tea and ciggaretts
-2026-01-20,UPI/DR/602039365029/SOMA MAJ/YESB/paytmqr6m8pjo@p/,16.0,debit,71606.34 Cr.,soma maj,9af28d1b1c,Tea and ciggaretts
-2026-01-20,ACH/BD- UTIMF SMS/38701,1000.0,debit,71622.34 Cr.,ach/bd- utimf,971ef7d771,Others
-2026-01-19,UPI/DR/601931002841/MA SARAS/ICIC/getepay.ucbqrap/,20.0,debit,72622.34 Cr.,ma saras,63e5176adb,Others
-2026-01-19,UPI/DR/601952987329/KRISHNA/YESB/paytm.s1ip6os@p/U,36.0,debit,72642.34 Cr.,krishna,e1c8a3b44a,Others
-2026-01-19,UPI/DR/601953893223/Basanti/UTIB/gpay-1125188127/U,40.0,debit,72678.34 Cr.,basanti,ce4f4f5758,Others
-2026-01-19,UPI/DR/601940765925/THE SMOK/UTIB/gpay-1219087436/,18.0,debit,72718.34 Cr.,the smok,1f97fcba78,Tea and ciggaretts
-2026-01-19,UPI/CR/117429102659/SRABANI/HDFC/srabanisarkar09/U,42.0,credit,72736.34 Cr.,srabani,54947cdac4,Personal expenses
-2026-01-19,UPI/DR/601904881171/ASA  FOO/CNRB/asafoods@cnrb/UP,87.0,debit,72694.34 Cr.,asa  foo,b3d6479d5a,Others
-2026-01-19,UPI/DR/601964951319/SOMA MAJ/YESB/paytmqr6qlhmj@p/,23.0,debit,72781.34 Cr.,soma maj,d34ac6e301,Tea and ciggaretts
-2026-01-19,UPI/DR/601954037381/SOMA MAJ/YESB/paytmqr6m8pjo@p/,36.0,debit,72804.34 Cr.,soma maj,9c44fe1e34,Tea and ciggaretts
-2026-01-19,UPI/DR/601998284110/MOHAN LA/YESB/q513406998@ybl/U,36.0,debit,72840.34 Cr.,mohan la,c7ed8c7ac1,Tea and ciggaretts
-2026-01-18,UPI/DR/601889304368/Mr TAPAS/YESB/q189255555@ybl/U,90.0,debit,72876.34 Cr.,mr tapas,ed55d84614,Others
-2026-01-18,UPI/DR/638455176290/Tapas Si/YESB/paytmqr6xnxx9@p/,18.0,debit,72966.34 Cr.,tapas si,fba5b04f1f,Others
-2026-01-18,UPI/DR/638473848928/ANANYA G/PUNB/gananya.bdn@oks/,150.0,debit,72984.34 Cr.,ananya g,bceff908cf,Personal expenses
-2026-01-18,UPI/DR/102491477472/Blinkit/HDFC/blinkit.rzp@hdf/P,215.0,debit,73134.34 Cr.,blinkit,3088cef2d7,Others
-2026-01-18,UPI/DR/601847327795/SEKH ALA/YESB/paytm.s1zny34@p/,66.0,debit,73349.34 Cr.,sekh ala,1e63d3acf2,Others
-2026-01-17,UPI/DR/601720387117/BISWAJIT/YESB/q382169360@ybl/U,189.0,debit,73415.34 Cr.,biswajit,dd38769b8b,Tea and ciggaretts
-2026-01-17,UPI/DR/601754980927/BISWAJIT/YESB/q382169360@ybl/U,18.0,debit,73604.34 Cr.,biswajit,f83d97b9da,Tea and ciggaretts
-2026-01-17,UPI/DR/601724336635/Mrs MINA/YESB/q873190073@ybl/U,72.0,debit,73622.34 Cr.,mrs mina,311587a136,Others
-2026-01-17,UPI/DR/601716885580/NEW MA K/HDFC/vyapar.16948062/,133.0,debit,73694.34 Cr.,new ma k,6034f6b6d6,Others
-2026-01-17,ATM REV 2892 PNB \JAILKHANA MORE           \ BARDH,800.0,credit,73827.34 Cr.,atm rev,d5a7dd3c05,Others
-2026-01-17,ATM WDR 2892 PNB \JAILKHANA MORE           \ BARDH,800.0,debit,73027.34 Cr.,atm wdr,446c0709b3,Cash Withdrawal
-2026-01-17,UPI/DR/298540062362/Blinkit/YESB/paytm-blinkit@p/O,481.0,debit,73827.34 Cr.,blinkit,2bdb8ec66c,Others
-2026-01-16,UPI/DR/601622680813/SOUTH BE/AIRP/cf.southbengals/,100.24,debit,74308.34 Cr.,south be,e26facb609,Others
-2026-01-16,UPI/DR/601680515321/KAJAL MO/YESB/paytm.s1ihpi7@p/,18.0,debit,74408.58 Cr.,kajal mo,ab9595b2db,Tea and ciggaretts
-2026-01-16,UPI/DR/638292599250/Indian R/SBIN/bdpg2.iruts@sbi/,63.05,debit,74426.58 Cr.,indian r,0492f2720f,Transport
-2026-01-16,UPI/DR/601675257448/MITALI B/YESB/paytm.s1qwhxe@p/,18.0,debit,74489.63 Cr.,mitali b,639b757b28,Others
-2026-01-16,UPI/DR/601674935742/AAMAR KO/HDFC/aamarkolkatamet/,28.5,debit,74507.63 Cr.,aamar ko,7f4228729a,Transport
-2026-01-16,UPI/DR/601655862181/ARJUN MA/YESB/q556058586@ybl/U,36.0,debit,74536.13 Cr.,arjun ma,79b963d7be,Others
-2026-01-16,UPI/DR/601645446684/AVIJIT T/HDFC/vyapar.17364510/,165.0,debit,74572.13 Cr.,avijit t,369bab9b2a,Others
-2026-01-16,UPI/DR/601643435919/SOMA MAJ/YESB/paytmqr6m8pjo@p/,36.0,debit,74737.13 Cr.,soma maj,332f125b54,Tea and ciggaretts
-2026-01-16,UPI/DR/601635173893/SOMA MAJ/YESB/paytmqr6m8pjo@p/,16.0,debit,74773.13 Cr.,soma maj,ee4c7cf576,Tea and ciggaretts
-2026-01-15,UPI/DR/601526658954/KRISHNA/YESB/paytm.s1ip6os@p/U,38.0,debit,74789.13 Cr.,krishna,2da01c9047,Others
-2026-01-15,UPI/DR/601526503758/BISWAJIT/YESB/paytmqr6zsown@p/,53.0,debit,74827.13 Cr.,biswajit,1e4abac3d5,Tea and ciggaretts
-2026-01-15,UPI/DR/638196242916/POULASTY/HDFC/7029159742@navi/,92.0,debit,74880.13 Cr.,poulasty,d1ac89a0b0,Others
-2026-01-15,UPI/DR/601523355797/Pawan Pa/YESB/paytmqr6f0i28@p/,68.0,debit,74972.13 Cr.,pawan pa,7f7b501c25,Others
-2026-01-15,UPI/DR/601519230789/THE SMOK/UTIB/gpay-1219087436/,18.0,debit,75040.13 Cr.,the smok,e7085ee490,Tea and ciggaretts
-2026-01-15,UPI/DR/601514175455/RDB  TEA/YESB/q353300395@ybl/U,110.0,debit,75058.13 Cr.,rdb  tea,204cfe7c95,Others
-2026-01-15,UPI/DR/601510714178/KARTIK T/UTIB/gpay-1219052501/,20.0,debit,75168.13 Cr.,kartik t,d41714bde3,Others
-2026-01-15,UPI/DR/601509011074/TARUN GH/YESB/paytmqr6rvsyc@p/,18.0,debit,75188.13 Cr.,tarun gh,4c9fd4db47,Tea and ciggaretts
-2026-01-15,UPI/DR/601587286467/AISHWARY/HDFC/6297253978@axl/U,30.0,debit,75206.13 Cr.,aishwary,9b0d4b3bd3,Food
-2026-01-15,UPI/DR/601577695509/SOMA MAJ/YESB/paytmqr6m8pjo@p/,36.0,debit,75236.13 Cr.,soma maj,14ebfb69d9,Tea and ciggaretts
-2026-01-15,ACH/BD UTIMF SMS/38520,1000.0,debit,75272.13 Cr.,ach/bd utimf,0672577840,Investments
-2026-01-15,UPI/DR/601569370062/SOMA MAJ/YESB/paytmqr6m8pjo@p/,16.0,debit,76272.13 Cr.,soma maj,4057d1121e,Tea and ciggaretts
-2026-01-14,UPI/CR/117194541741/SRABANI/HDFC/srabanisarkar09/U,337.0,credit,76288.13 Cr.,srabani,316894b0b6,Personal expenses
-2026-01-14,UPI/DR/601407852562/KEBAB ME/HDFC/vyapar.17023237/,390.0,debit,75951.13 Cr.,kebab me,ce7d25cef4,Others
-2026-01-14,UPI/DR/601409743706/ANAMIKA/YESB/paytm.s1e0gwp@p/U,38.0,debit,76341.13 Cr.,anamika,509c84a8b3,Others
-2026-01-14,UPI/DR/601442327897/MD MOBAS/YESB/q222033947@ybl/U,217.0,debit,76379.13 Cr.,md mobas,1f50e91701,Others
-2026-01-14,UPI/DR/601453411434/SOMA MAJ/YESB/paytmqr6m8pjo@p/,18.0,debit,76596.13 Cr.,soma maj,59a124970a,Tea and ciggaretts
-2026-01-14,UPI/DR/601432948535/SOMA MAJ/YESB/paytmqr6qlhmj@p/,36.0,debit,76614.13 Cr.,soma maj,1d8b0bffda,Tea and ciggaretts
-2026-01-14,UPI/DR/601419766977/MOHAN LA/YESB/q513406998@ybl/U,36.0,debit,76650.13 Cr.,mohan la,9a0aad9243,Tea and ciggaretts
-2026-01-14,UPI/DR/601410728785/SOMA MAJ/YESB/paytmqr6m8pjo@p/,11.0,debit,76686.13 Cr.,soma maj,d5b7d16ef1,Tea and ciggaretts
-2026-01-13,UPI/DR/601399873508/Basanti/UTIB/gpay-1125188127/U,50.0,debit,76697.13 Cr.,basanti,5e98a5df0b,Others
-2026-01-13,UPI/DR/637936838234/ARJUN MA/YESB/q556058586@ybl/U,18.0,debit,76747.13 Cr.,arjun ma,347be3bcc1,Others
-2026-01-13,UPI/DR/601390020368/MOHAN LA/YESB/q776931354@ybl/U,49.0,debit,76765.13 Cr.,mohan la,13038553ec,Tea and ciggaretts
-2026-01-13,UPI/DR/601369168016/MOHAN LA/YESB/q776931354@ybl/U,36.0,debit,76814.13 Cr.,mohan la,38ae5835b8,Tea and ciggaretts
-2026-01-13,UPI/DR/601302898292/Ujjal  S/SBIN/7ujjal@ybl/UPI,330.0,debit,76850.13 Cr.,ujjal  s,8d614be084,Others
-2026-01-13,UPI/DR/601361799741/Ujjal  S/SBIN/7ujjal@ybl/UPI,200.0,debit,77180.13 Cr.,ujjal  s,16a1a6af41,Others
-2026-01-13,UPI/DR/601361433254/SOMA MAJ/YESB/paytmqr6m8pjo@p/,11.0,debit,77380.13 Cr.,soma maj,3459a76fcc,Tea and ciggaretts
-2026-01-12,UPI/DR/601283973404/GITA RAN/UCBA/30980110029886@/,7489.6,debit,77391.13 Cr.,gita ran,510ea9b1dc,Others
-2026-01-12,UPI/DR/601249848450/SUNITA R/YESB/paytm.s1j4ds3@p/,100.0,debit,84880.73 Cr.,sunita r,f370196842,Others
-2026-01-12,UPI/DR/601223152202/SRABANI/SBIN/srabanisarkar09/U,60.0,debit,84980.73 Cr.,srabani,987827e4f1,Personal expenses
-2026-01-12,UPI/DR/601218995651/MOHAN LA/YESB/q513406998@ybl/U,46.0,debit,85040.73 Cr.,mohan la,2afa7246b7,Tea and ciggaretts
-2026-01-12,UPI/DR/637810996822/SRABANI/SBIN/srabanisarkar09/U,45.0,debit,85086.73 Cr.,srabani,8bbcd0f1d7,Personal expenses
-2026-01-12,UPI/DR/601203528031/MOHAN LA/YESB/q513406998@ybl/U,36.0,debit,85131.73 Cr.,mohan la,986df8412d,Tea and ciggaretts
-2026-01-12,ACH/HDFCMF 10012026 CAMS/38332,2500.0,debit,85167.73 Cr.,ach/hdfcmf cams/,56a6174f04,Others
-2026-01-12,UPI/DR/601298058178/MOHAN LA/YESB/q776931354@ybl/U,16.0,debit,87667.73 Cr.,mohan la,64015003a6,Tea and ciggaretts
-2026-01-12,ACH/BD- UTIMF SMS/38353,1000.0,debit,87683.73 Cr.,ach/bd- utimf,51dfd0ebb8,Others
-2026-01-11,UPI/DR/601186633652/TAPAS MO/YESB/paytm.s1nz92p@p/,90.0,debit,88683.73 Cr.,tapas mo,4c5da51908,Others
-2026-01-11,UPI/DR/637742759498/SHOVON N/YESB/q222349550@ybl/U,17.0,debit,88773.73 Cr.,shovon n,e8ab139baf,Others
-2026-01-11,UPI/DR/637724062011/SAMRAT D/YESB/paytmqr1pv6x9uk/,18.0,debit,88790.73 Cr.,samrat d,2774e3a388,Others
-2026-01-11,UPI/DR/601177424364/AAMAR KO/HDFC/aamarkolkatamet/,28.5,debit,88808.73 Cr.,aamar ko,ed468c528f,Transport
-2026-01-11,UPI/DR/601167515318/KAJAL MO/YESB/paytm.s1ihpi7@p/,11.0,debit,88837.23 Cr.,kajal mo,bfc436d8f9,Tea and ciggaretts
-2026-01-11,UPI/DR/601167110832/Indian R/SBIN/bdpg2.iruts@sbi/,70.0,debit,88848.23 Cr.,indian r,fc5c0b0fbf,Transport
-2026-01-11,UPI/DR/637700826212/R J MOBI/YESB/q206361261@ybl/U,180.0,debit,88918.23 Cr.,r j mobi,3befb870ee,Others
-2026-01-11,UPI/DR/637777506364/INKHUB/YESB/inkhubgkesbz@ye/UP,444.0,debit,89098.23 Cr.,inkhub,e24abfc177,Shopping
-2026-01-10,UPI/DR/601036908041/Mr SANKA/YESB/q445472720@ybl/U,36.0,debit,89542.23 Cr.,mr sanka,ae8f1f66c5,Tea and ciggaretts
-2026-01-10,UPI/CR/601053932159/ARNAB  C/CNRB/arnabchatterjee/,18.0,credit,89578.23 Cr.,arnab  c,7749f865b6,Others
-2026-01-10,UPI/DR/601056861797/PIJUSH K/YESB/q996429988@ybl/U,36.0,debit,89560.23 Cr.,pijush k,6cd09504b2,Others
-2026-01-10,UPI/CR/601032437483/ARNAB  C/CNRB/arnabchatterjee/,100.0,credit,89596.23 Cr.,arnab  c,c6749e2e8a,Others
-2026-01-10,UPI/DR/601072662445/BISWAJIT/YESB/q382169360@ybl/U,249.0,debit,89496.23 Cr.,biswajit,a6decf3fbb,Tea and ciggaretts
-2026-01-10,UPI/DR/601001964708/MRS SHEF/YESB/q411907194@ybl/U,30.0,debit,89745.23 Cr.,mrs shef,ecf159712a,Others
-2026-01-10,UPI/DR/601034030017/ASMA BIB/YESB/q073422555@ybl/U,28.0,debit,89775.23 Cr.,asma bib,0d51c0452c,Others
-2026-01-10,UPI/DR/601092759533/WB Burdw/RATN/amzn-d6iyr5erbw/,198.0,debit,89803.23 Cr.,wb burdw,80891f5227,Others
-2026-01-09,UPI/DR/637524759723/KAJAL MO/YESB/paytm.s1ihpi7@p/,19.0,debit,90001.23 Cr.,kajal mo,d883b8b4a0,Tea and ciggaretts
-2026-01-09,UPI/DR/637592655149/LUCKY MO/YESB/q230333028@ybl/U,18.0,debit,90020.23 Cr.,lucky mo,e8d399b1ae,Tea and ciggaretts
-2026-01-09,UPI/DR/637585328436/Indian R/SBIN/bdpg2.iruts@sbi/,65.0,debit,90038.23 Cr.,indian r,f12c2464f5,Transport
-2026-01-09,UPI/DR/637534756539/AAMAR KO/HDFC/aamarkolkatamet/,28.5,debit,90103.23 Cr.,aamar ko,65aa8b7aec,Transport
-2026-01-09,UPI/DR/102429112754/AAMAR KO/HDFC/aamarkolkatamet/,28.5,debit,90131.73 Cr.,aamar ko,5756f02d95,Transport
-2026-01-09,UPI/DR/600974973081/SOMA MAJ/YESB/paytmqr6m8pjo@p/,36.0,debit,90160.23 Cr.,soma maj,d3a19529c9,Tea and ciggaretts
-2026-01-09,UPI/DR/600973584358/SUKHENDU/YESB/paytmqr6bz2ng@p/,18.0,debit,90196.23 Cr.,sukhendu,9922450f42,Others
-2026-01-09,UPI/DR/600973497865/Sibaji M/YESB/paytm.s1gebs3@p/,90.0,debit,90214.23 Cr.,sibaji m,d096e4b933,Others
-2026-01-09,UPI/CR/116906901885/SRABANI/HDFC/srabanisarkar09/U,25.0,credit,90304.23 Cr.,srabani,febd325aad,Personal expenses
-2026-01-09,UPI/DR/600962381535/AVIJIT T/HDFC/vyapar.17364510/,145.0,debit,90279.23 Cr.,avijit t,ece879096a,Others
-2026-01-09,UPI/DR/600961091270/MOHAN LA/YESB/q513406998@ybl/U,36.0,debit,90424.23 Cr.,mohan la,48779ae402,Tea and ciggaretts
-2026-01-09,UPI/DR/637598900727/AISHWARY/HDFC/6297253978@axl/U,48.0,debit,90460.23 Cr.,aishwary,01d8f18b8f,Food
-2026-01-09,UPI/DR/600953458428/SOMA MAJ/YESB/paytmqr6qlhmj@p/,16.0,debit,90508.23 Cr.,soma maj,e72b034eb0,Tea and ciggaretts
-2026-01-09,UPI/DR/600952370582/KRISHNA/YESB/paytm.s1ip6os@p/U,18.0,debit,90524.23 Cr.,krishna,cbfd0fefe3,Others
-2026-01-08,UPI/CR/116892902776/SRABANI/HDFC/srabanisarkar09/U,556.0,credit,90542.23 Cr.,srabani,52e22c36c5,Personal expenses
-2026-01-08,UPI/DR/600872275867/SHOVON N/YESB/q222349550@ybl/U,11.0,debit,89986.23 Cr.,shovon n,54fdd709d3,Others
-2026-01-08,UPI/DR/600812267761/THE SMOK/UTIB/gpay-1219087436/,18.0,debit,89997.23 Cr.,the smok,3309801bf5,Tea and ciggaretts
-2026-01-08,UPI/DR/600823463014/WOW MOMO/YESB/amznplwowm06000/,1113.0,debit,90015.23 Cr.,wow momo,348a3dd515,Food
-2026-01-08,UPI/DR/600836221253/Vikas Ch/YESB/paytm.s1thht7@p/,18.0,debit,91128.23 Cr.,vikas ch,351ad48a70,Others
-2026-01-08,UPI/CR/600893557882/ANIKET L/FDRL/aniket205013-9@/,108.16,credit,91146.23 Cr.,aniket l,13e189233e,Others
-2026-01-08,UPI/DR/600809966364/MOHAN LA/YESB/q513406998@ybl/U,36.0,debit,91038.07 Cr.,mohan la,8e75ae27c1,Tea and ciggaretts
-2026-01-08,UPI/DR/600802863554/MOHAN LA/YESB/q776931354@ybl/U,21.0,debit,91074.07 Cr.,mohan la,a3ea273dd5,Tea and ciggaretts
-2026-01-08,UPI/DR/600801328774/SUBHO MI/YESB/paytmqr5vj0y9@p/,11.0,debit,91095.07 Cr.,subho mi,be93755948,Tea and ciggaretts
-2026-01-07,UPI/DR/637368285893/SRABANI/HDFC/6295751259@upi/UP,139.0,debit,91106.07 Cr.,srabani,fdef558eb7,Personal expenses
-2026-01-07,UPI/DR/600786225975/SUBIR CH/YESB/paytmqr5cclsp@p/,70.0,debit,91245.07 Cr.,subir ch,e1dd831c20,Others
-2026-01-07,UPI/DR/637347179620/Rama Mon/YESB/paytmqr6qlisd@p/,36.0,debit,91315.07 Cr.,rama mon,59f2ddda12,Others
-2026-01-07,UPI/DR/637333362955/MOHAN LA/YESB/q513406998@ybl/U,18.0,debit,91351.07 Cr.,mohan la,2eea45aa48,Tea and ciggaretts
-2026-01-07,UPI/DR/637365698130/SOMA MAJ/YESB/paytmqr6m8pjo@p/,36.0,debit,91369.07 Cr.,soma maj,433c76edef,Tea and ciggaretts
-2026-01-07,UPI/DR/637311229540/SHUVODEE/HDFC/9775000755@upi/U,649.0,debit,91405.07 Cr.,shuvodee,e5b79d84db,Others
-2026-01-07,UPI/DR/637370711592/SRABANI/HDFC/6295751259@upi/UP,30.0,debit,92054.07 Cr.,srabani,7b839830b4,Personal expenses
-2026-01-07,UPI/DR/637312513975/MOHAN LA/YESB/q513406998@ybl/U,34.0,debit,92084.07 Cr.,mohan la,d57f6236d1,Tea and ciggaretts
-2026-01-07,UPI/DR/637399007156/SUBHO MI/YESB/paytmqr5vj0y9@p/,11.0,debit,92118.07 Cr.,subho mi,cd5d4a433a,Tea and ciggaretts
-2026-01-06,UPI/DR/600637468761/TARUN GH/YESB/paytmqr6rvsyc@p/,18.0,debit,92129.07 Cr.,tarun gh,b185dc4aa0,Tea and ciggaretts
-2026-01-06,UPI/DR/600658969820/MOHAN LA/YESB/q513406998@ybl/U,57.0,debit,92147.07 Cr.,mohan la,0871d3ecd8,Tea and ciggaretts
-2026-01-06,UPI/DR/637241511276/MOHAN LA/YESB/q513406998@ybl/U,36.0,debit,92204.07 Cr.,mohan la,3b86d974a5,Tea and ciggaretts
-2026-01-06,UPI/DR/600687314960/MOHAN LA/YESB/q776931354@ybl/U,16.0,debit,92240.07 Cr.,mohan la,7b95b2479a,Tea and ciggaretts
-2026-01-06,SMS CHRG FOR:01-10-2025to31-12-2025,17.7,debit,92256.07 Cr.,sms chrg,1c467f4600,Others
-2026-01-05,UPI/DR/600567400558/SRABANI/HDFC/6295751259@upi/UP,195.0,debit,92273.77 Cr.,srabani,edf074874d,Personal expenses
-2026-01-05,UPI/DR/600584929838/MITHU DA/YESB/paytm.s1njpgb@p/,18.0,debit,92468.77 Cr.,mithu da,027e611d0f,Others
-2026-01-05,UPI/DR/600549066796/MOHAN LA/YESB/q513406998@ybl/U,18.0,debit,92486.77 Cr.,mohan la,dbdf77fa5d,Tea and ciggaretts
-2026-01-05,UPI/DR/637185134631/ARJUN MA/YESB/q556058586@ybl/U,36.0,debit,92504.77 Cr.,arjun ma,8a03bf1454,Others
-2026-01-05,UPI/DR/637106832203/SRABANI/HDFC/6295751259@upi/UP,60.0,debit,92540.77 Cr.,srabani,bc010d7778,Personal expenses
-2026-01-05,UPI/DR/600596713729/SHUVODEE/HDFC/9775000755@upi/U,450.0,debit,92600.77 Cr.,shuvodee,45b83667ee,Others
-2026-01-05,UPI/DR/637136135983/MOHAN LA/YESB/q513406998@ybl/U,34.0,debit,93050.77 Cr.,mohan la,afed26e89c,Tea and ciggaretts
-2026-01-05,ACH/BD UTIMF SMS/37717,1000.0,debit,93084.77 Cr.,ach/bd utimf,009ca0d3aa,Investments
-2026-01-05,UPI/DR/600551119578/MOHAN LA/YESB/q776931354@ybl/U,37.0,debit,94084.77 Cr.,mohan la,ec0b020e85,Tea and ciggaretts
-2026-01-05,UPI/DR/637183412290/SUBHO MI/YESB/paytmqr5vj0y9@p/,11.0,debit,94121.77 Cr.,subho mi,95d74edef6,Tea and ciggaretts
-2026-01-04,UPI/CR/116685532422/SRABANI/HDFC/srabanisarkar09/U,349.0,credit,94132.77 Cr.,srabani,882ebceb65,Personal expenses
-2026-01-04,UPI/DR/600483281667/SUBHO MI/YESB/paytmqr5vj0y9@p/,119.0,debit,93783.77 Cr.,subho mi,8970ded2f1,Tea and ciggaretts
-2026-01-04,UPI/DR/637021782607/M S ASA/ICIC/eazypay.2000001/U,140.0,debit,93902.77 Cr.,m s asa,9e86ed913b,Others
-2026-01-04,UPI/DR/600433173156/THE SMOK/UTIB/gpay-1219002369/,18.0,debit,94042.77 Cr.,the smok,baf3398d10,Tea and ciggaretts
-2026-01-04,UPI/DR/637034871444/CAFE 2/HDFC/vyapar.17329123/UP,570.0,debit,94060.77 Cr.,cafe 2,00c523c5a8,Others
-2026-01-04,UPI/DR/600493144553/RDB  TEA/YESB/q353300395@ybl/U,110.0,debit,94630.77 Cr.,rdb  tea,8c2c13df90,Others
-2026-01-04,UPI/DR/600471442112/SUBHO MI/YESB/paytmqr5vj0y9@p/,18.0,debit,94740.77 Cr.,subho mi,ab9ac858d6,Tea and ciggaretts
-2026-01-04,UPI/DR/600411260282/Deployed/AIRP/aeroarmour74820/,899.1,debit,94758.77 Cr.,deployed,e4eb49627a,shopping
-2026-01-04,UPI/CR/116643467579/SAYAN DA/HDFC/sayandas1726@ok/,108.17,credit,95657.87 Cr.,sayan da,6ad2e8001b,Others
-2026-01-03,UPI/CR/116627960763/SRABANI/HDFC/srabanisarkar09/U,850.0,credit,95549.7 Cr.,srabani,9d7009e1c8,Personal expenses
-2026-01-03,D19121430CR TO1254108100003038,3000.0,debit,94699.7 Cr.,dcr to,249c7973cf,Investments
-2026-01-03,UPI/DR/636980684084/FOOD AND/HDFC/vyapar.17189998/,60.0,debit,97699.7 Cr.,food and,a745b3ec5f,Others
-2026-01-03,UPI/DR/636985752442/GATE 4 C/YESB/q199279193@ybl/U,60.0,debit,97759.7 Cr.,gate 4 c,fc0c2bb5db,Others
-2026-01-03,UPI/DR/636932750469/MOTHERS/YESB/q427459037@ybl/UP,300.0,debit,97819.7 Cr.,mothers,208f2b9c78,Others
-2026-01-03,UPI/DR/600325081987/MD  MEHT/FDRL/bharatpe.9z0w0a/,169.0,debit,98119.7 Cr.,md  meht,7b363ebdaf,Others
-2026-01-03,UPI/DR/636937152054/VIKAS CH/YESB/q952052774@ybl/U,18.0,debit,98288.7 Cr.,vikas ch,cefb7d7c09,Others
-2026-01-03,UPI/DR/636912252272/ZOMATO/HDFC/payzomato@hdfcb/UP,1119.6,debit,98306.7 Cr.,zomato,8a2876d070,Food
-2026-01-03,UPI/DR/600385115656/Zepto Ma/AIRP/zeptomarketplac/,130.0,debit,99426.3 Cr.,zepto ma,bfb57ec69e,groceries
-2026-01-03,UPI/DR/600359876838/SHOVON N/YESB/q222349550@ybl/U,17.0,debit,99556.3 Cr.,shovon n,8aa04b2f1a,Others
-2026-01-03,UPI/DR/636992538635/SUBHO MI/YESB/paytmqr5vj0y9@p/,11.0,debit,99573.3 Cr.,subho mi,0f8aee2a87,Tea and ciggaretts
-2026-01-02,UPI/DR/636893820324/SRABANI/SBIN/srabanisarkar09/U,1.0,debit,99584.3 Cr.,srabani,2397a7a72a,Personal expenses
-2026-01-02,UPI/DR/600216435418/SRABANI/SBIN/srabanisarkar09/U,273.0,debit,99585.3 Cr.,srabani,0b9f5c0e65,Personal expenses
-2026-01-02,UPI/CR/600265429693/DEBASISH/SBIN/debasish.mohaja/,324.51,credit,99858.3 Cr.,debasish,266a76f262,Others
-2026-01-02,UPI/DR/600205797478/SRABANI/SBIN/srabanisarkar09/U,60.0,debit,99533.79 Cr.,srabani,6927d26e11,Personal expenses
-2026-01-02,UPI/DR/600238394123/SANJURAN/YESB/paytm.s1fgv3y@p/,17.0,debit,99593.79 Cr.,sanjuran,024de7cbd2,Others
-2026-01-02,UPI/DR/636885895940/GOLAPIMR/YESB/q221257208@ybl/U,17.0,debit,99610.79 Cr.,golapimr,e3c70c0258,Transport
-2026-01-02,UPI/DR/600284701401/SANGITA/YESB/paytm.s1tuuqx@p/U,80.0,debit,99627.79 Cr.,sangita,86ebb80b93,Others
-2026-01-02,UPI/DR/102363446533/AAMAR KO/HDFC/aamarkolkatamet/,28.5,debit,99707.79 Cr.,aamar ko,2d4e1c9f81,Transport
-2026-01-02,UPI/DR/600232007267/AISHWARY/HDFC/6297253978@axl/U,25.0,debit,99736.29 Cr.,aishwary,d4d053b04b,Food
-2026-01-02,UPI/DR/600275405756/MOHAN LA/YESB/q513406998@ybl/U,34.0,debit,99761.29 Cr.,mohan la,31c43bb8cb,Tea and ciggaretts
-2026-01-02,UPI/DR/636846677125/MOHAN LA/YESB/q776931354@ybl/U,10.0,debit,99795.29 Cr.,mohan la,4238013b34,Tea and ciggaretts
-2026-01-02,UPI/DR/636861977891/SUBHO MI/YESB/paytmqr5vj0y9@p/,11.0,debit,99805.29 Cr.,subho mi,e775ce67eb,Tea and ciggaretts
-2026-01-01,UPI/DR/600123792762/THE SMOK/UTIB/gpay-1219087436/,10.0,debit,99816.29 Cr.,the smok,a6df20c912,Tea and ciggaretts
-2026-01-01,UPI/DR/600123704518/THE SMOK/UTIB/gpay-1219002369/,20.0,debit,99826.29 Cr.,the smok,926669b47b,Tea and ciggaretts
-2026-01-01,UPI/CR/116521865041/SRABANI/HDFC/srabanisarkar09/U,50.0,credit,99846.29 Cr.,srabani,cd4be9d82b,Personal expenses
-2026-01-01,UPI/DR/636724070518/RDB  TEA/YESB/q353300395@ybl/U,100.0,debit,99796.29 Cr.,rdb  tea,12253845f1,Others
-2026-01-01,UPI/DR/636799344642/MOHAN LA/YESB/q513406998@ybl/U,17.0,debit,99896.29 Cr.,mohan la,297d8fe5c8,Tea and ciggaretts
-2026-01-01,UPI/DR/636773045300/Google I/UTIB/gpay-tv-interne/,592.9,debit,99913.29 Cr.,google i,2caaa16319,Subscriptions
-2026-01-01,UPI/DR/636772946456/MOHAN LA/YESB/q804212857@ybl/U,34.0,debit,100506.19 Cr.,mohan la,8cc8ec853b,Tea and ciggaretts
-2026-01-01,UPI/DR/636745513075/MOHAN LA/YESB/q513406998@ybl/U,34.0,debit,100540.19 Cr.,mohan la,13fd590efd,Tea and ciggaretts
-2026-01-01,UPI/DR/600157296674/MOHAN LA/YESB/q776931354@ybl/U,5.0,debit,100574.19 Cr.,mohan la,e0612e47a8,Tea and ciggaretts
-2026-01-01,UPI/DR/636705018460/MOHAN LA/YESB/q776931354@ybl/U,10.0,debit,100579.19 Cr.,mohan la,fac2b3be02,Tea and ciggaretts
-2026-01-01,UPI/DR/600103088879/SUBHO MI/YESB/paytmqr5vj0y9@p/,11.0,debit,100589.19 Cr.,subho mi,25310a8b65,Tea and ciggaretts
+2026-08-01,UPI/DR/621357877493/Matka ta/YESB/q382169360@ybl/U,85.0,debit,145727.04 Cr.,matka ta,ca1b1b6b87,Others
+2026-08-01,UPI/DR/621375579756/Radha Ra/YESB/q996429988@ybl/U,139.0,debit,145812.04 Cr.,radha ra,8845d43dfd,Others
+2026-08-01,UPI/DR/621384977808/ISLAMIA/YESB/q632613578@ybl/UP,10.0,debit,145951.04 Cr.,islamia,9c26729177,Others
+2026-08-01,UPI/DR/621329945138/RADHABAL/IDIB/mswipe.14000704/,172.0,debit,145961.04 Cr.,radhabal,ac867e03c2,Others
+2026-08-01,UPI/DR/621329479455/TARAK DH/UNBA/bharatpe.9q0b0n/,45.0,debit,146133.04 Cr.,tarak dh,bbe8ec89f4,Others
+2026-08-01,UPI/DR/621385955374/CAFE ANA/YESB/paytmqr5eeke4@p/,150.0,debit,146178.04 Cr.,cafe ana,b92ce72669,Others
+2026-08-01,UPI/DR/621393254996/SK  SUMS/BDBL/7001849112-4@ax/,95.0,debit,146328.04 Cr.,sk  sums,073bad215d,Others
+2026-07-31,UPI/DR/621253003000/DEBASISH/SBIN/debasish.mohaja/,458.67,debit,146423.04 Cr.,debasish,a0e8a95a8d,Others
+2026-07-31,UPI/DR/657885186578/ADRISH/SBIN/adrish2000109-1/UP,497.5,debit,146881.71 Cr.,adrish,4ccad8e202,Others
+2026-07-31,UPI/DR/621276304754/ADRISH/SBIN/adrish2000109-1/UP,331.67,debit,147379.21 Cr.,adrish,73f297242c,Others
+2026-07-31,UPI/DR/621288211709/SHUVODEE/HDFC/9775000755@upi/U,3350.0,debit,147710.88 Cr.,shuvodee,7fad9b0e6f,Others
+2026-07-31,UPI/CR/220933485683/SHUVODEE/HDFC/9775000755@upi/N,48000.0,credit,151060.88 Cr.,shuvodee,d29942ffe3,Others
+2026-07-31,UPI/CR/205632316590/SRABANIS/HDFC/6295751259@upi/N,74.0,credit,103060.88 Cr.,srabanis,5ef1906e3c,Personal expenses
+2026-07-31,UPI/CR/205537323693/SRABANIS/HDFC/6295751259@upi/N,3350.0,credit,102986.88 Cr.,srabanis,d74780ed25,Personal expenses
+2026-07-31,UPI/DR/657852883658/Ratan te/YESB/q659971189@ybl/U,13.0,debit,99636.88 Cr.,ratan te,6dc3bf73e6,Others
+2026-07-31,UPI/DR/657815048306/Google I/UTIB/gpay-tv-interne/,592.9,debit,99649.88 Cr.,google i,66d38b5602,Subscriptions
+2026-07-31,UPI/DR/657896045541/Soma Tea/YESB/q746579308@ybl/U,48.0,debit,100242.78 Cr.,soma tea,7d528008e1,Others
+2026-07-31,UPI/DR/657818737273/SUKHENDU/YESB/paytmqr5d3rej@p/,13.0,debit,100290.78 Cr.,sukhendu,5e122264b4,Others
+2026-07-31,UPI/DR/657850237580/Sibaji M/YESB/paytm.s21k8ab@p/,90.0,debit,100303.78 Cr.,sibaji m,c14d013074,Others
+2026-07-31,UPI/CR/979491829132/Ujjal  S/SBIN/7ujjal@axl/Payme,20.0,credit,100393.78 Cr.,ujjal  s,aeca1f229b,Food
+2026-07-31,UPI/DR/657817111484/Dharmraj/AIRP/8697958298@ybl/U,40.0,debit,100373.78 Cr.,dharmraj,5d6762e7c9,Others
+2026-07-31,UPI/DR/657867923212/SOMA MAJ/YESB/paytmqr6qlhmj@p/,90.0,debit,100413.78 Cr.,soma maj,d6f28ffc1f,Tea and ciggaretts
+2026-07-31,UPI/DR/657810327375/SOMA MAJ/YESB/paytmqr6qlhmj@p/,19.0,debit,100503.78 Cr.,soma maj,ed9f1641da,Tea and ciggaretts
+2026-07-31,UPI/DR/657820417482/JOYDEB S/YESB/q339327962@ybl/U,10.0,debit,100522.78 Cr.,joydeb s,a9d893a33c,Others
+2026-07-30,UPI/DR/621173880316/DIPAK RA/YESB/paytmqr71ykxy@p/,240.0,debit,100532.78 Cr.,dipak ra,bc98b44483,Others
+2026-07-30,UPI/DR/621157992937/Soma Tea/YESB/q746579308@ybl/U,13.0,debit,100772.78 Cr.,soma tea,d7ee95fb5f,Others
+2026-07-30,UPI/DR/621107361472/SOMA MAJ/YESB/paytmqr6qlhmj@p/,48.0,debit,100785.78 Cr.,soma maj,50b92e5bd8,Tea and ciggaretts
+2026-07-30,UPI/DR/621181139573/SOURADIY/YESB/paytm.s1knq0b@p/,118.0,debit,100833.78 Cr.,souradiy,83641f7245,Others
+2026-07-30,UPI/DR/621151346507/Kanu Fru/YESB/q548855731@ybl/U,170.0,debit,100951.78 Cr.,kanu fru,6494959043,Others
+2026-07-30,UPI/DR/621177220452/SOMA MAJ/YESB/paytmqr6qlhmj@p/,19.0,debit,101121.78 Cr.,soma maj,db38942ccd,Tea and ciggaretts
+2026-07-29,UPI/DR/621068605299/MD KAZIM/YESB/q345338102@ybl/U,110.0,debit,101140.78 Cr.,md kazim,92ebdae75f,Others
+2026-07-29,UPI/DR/657673589117/AISHWARY/HDFC/aishwarya.roy2k/,13.0,debit,101250.78 Cr.,aishwary,f05f4b79b0,Food
+2026-07-29,UPI/DR/657626855960/SOMA MAJ/YESB/paytmqr6qlhmj@p/,48.0,debit,101263.78 Cr.,soma maj,7dd7456505,Tea and ciggaretts
+2026-07-29,UPI/DR/657637145363/SUKHENDU/YESB/paytmqr5d3rej@p/,13.0,debit,101311.78 Cr.,sukhendu,2f7569ed68,Others
+2026-07-29,UPI/DR/657663755175/Sibaji M/YESB/paytm.s21k8ab@p/,90.0,debit,101324.78 Cr.,sibaji m,c7aa9841c3,Others
+2026-07-29,UPI/CR/657648657043/SANHITA/ICIC/bmondal02.sr@ok/U,590.0,credit,101414.78 Cr.,sanhita,0fd39d622f,Others
+2026-07-29,UPI/DR/657663528610/Dharmraj/AIRP/8697958298@ybl/U,20.0,debit,100824.78 Cr.,dharmraj,b355c50c79,Others
+2026-07-29,UPI/DR/657679115584/SOMA MAJ/YESB/paytmqr6qlhmj@p/,19.0,debit,100844.78 Cr.,soma maj,f8f8c31f3f,Tea and ciggaretts
+2026-07-28,UPI/DR/657580803645/Mr BISWA/YESB/q764905967@ybl/U,60.0,debit,100863.78 Cr.,mr biswa,654a862e0b,Others
+2026-07-28,UPI/DR/657508808890/SOMA  MA/YESB/q746579308@ybl/U,19.0,debit,100923.78 Cr.,soma  ma,0668892d24,Others
+2026-07-28,UPI/DR/620986866890/SOMA MAJ/YESB/paytmqr6qlhmj@p/,31.0,debit,100942.78 Cr.,soma maj,ed119a5673,Tea and ciggaretts
+2026-07-28,UPI/DR/620927934616/Urmila r/YESB/q134896520@ybl/U,40.0,debit,100973.78 Cr.,urmila r,46dbd8362b,Others
+2026-07-28,UPI/CR/133931616995/SRABANIS/HDFC/6295751259@upi/N,30.0,credit,101013.78 Cr.,srabanis,b0935b1e95,Personal expenses
+2026-07-28,UPI/DR/620974430186/NANDA SO/YESB/paytm.s20d4tj@p/,130.0,debit,100983.78 Cr.,nanda so,3f8df96125,Others
+2026-07-28,UPI/DR/620990826784/SOMA MAJ/YESB/paytmqr6qlhmj@p/,48.0,debit,101113.78 Cr.,soma maj,9d469ab5b2,Tea and ciggaretts
+2026-07-28,UPI/DR/620911921090/SOMA MAJ/YESB/paytmqr6qlhmj@p/,19.0,debit,101161.78 Cr.,soma maj,b93be4fcf5,Tea and ciggaretts
+2026-07-27,UPI/DR/657474467119/KRISHNA/YESB/paytm.s1ip6os@p/U,33.0,debit,101180.78 Cr.,krishna,e406ae6faf,Others
+2026-07-27,UPI/DR/657483968069/SOMA MAJ/YESB/paytmqr6qlhmj@p/,20.0,debit,101213.78 Cr.,soma maj,470d03d4d8,Tea and ciggaretts
+2026-07-27,UPI/DR/657496039149/SOMA MAJ/YESB/paytmqr6qlhmj@p/,48.0,debit,101233.78 Cr.,soma maj,e3c0426a8a,Tea and ciggaretts
+2026-07-27,UPI/DR/657408860709/DEBNATH/YESB/q042634074@ybl/UP,13.0,debit,101281.78 Cr.,debnath,4a98aa6318,Others
+2026-07-27,UPI/CR/657416946194/AISHWARY/HDFC/aishwarya.roy2k/,95.0,credit,101294.78 Cr.,aishwary,8404ebb22f,Food
+2026-07-27,UPI/DR/657472547286/SANGITA/YESB/paytm.s21o3qn@p/U,190.0,debit,101199.78 Cr.,sangita,a29dcffb78,Others
+2026-07-27,UPI/DR/620818299088/AISHWARY/HDFC/aishwarya.roy2k/,30.0,debit,101389.78 Cr.,aishwary,bff0e52bab,Food
+2026-07-27,UPI/DR/657493920894/SOMA MAJ/YESB/paytmqr6qlhmj@p/,48.0,debit,101419.78 Cr.,soma maj,d4012eac4d,Tea and ciggaretts
+2026-07-27,UPI/DR/657433503384/SOMA MAJ/YESB/paytmqr6qlhmj@p/,19.0,debit,101467.78 Cr.,soma maj,cfa43de589,Tea and ciggaretts
+2026-07-27,UPI/DR/657487605490/AAMAR KO/HDFC/aamarkolkatamet/,28.5,debit,101486.78 Cr.,aamar ko,6c3ac00e9f,Transport
+2026-07-27,ACH/BD- UTIMF SMS/30442,1000.0,debit,101515.28 Cr.,ach/bd- utimf,5f815fb9d3,Others
+2026-07-27,UPI/DR/620887601620/Indian R/SBIN/bdpg2.iruts@sbi/,63.05,debit,102515.28 Cr.,indian r,b88df7d5d2,Transport
+2026-07-26,UPI/DR/620727151181/BISWAJIT/YESB/q382169360@ybl/U,100.0,debit,102578.33 Cr.,biswajit,080cea11f6,Tea and ciggaretts
+2026-07-26,UPI/DR/620709557103/ombk.aae/PPIW/ombk.aaet722381/,200.0,debit,102678.33 Cr.,ombk.aae,1e6768f971,Others
+2026-07-26,UPI/DR/620776949713/PIJUSH K/YESB/q996429988@ybl/U,247.0,debit,102878.33 Cr.,pijush k,840e04dea9,Others
+2026-07-26,UPI/DR/620767526065/Blinkit/HDFC/blinkit.payu@hd/U,184.0,debit,103125.33 Cr.,blinkit,d697a690d5,Others
+2026-07-26,UPI/DR/657392898050/AZMAT/HDFC/vyapar.17726526/UPI,250.0,debit,103309.33 Cr.,azmat,81400e8bc3,Others
+2026-07-26,UPI/DR/657385599452/PIJUSH K/YESB/q996429988@ybl/U,31.0,debit,103559.33 Cr.,pijush k,9fd8cb17a3,Others
+2026-07-25,UPI/DR/657263873221/SAYAK  M/SBIN/sayak2000mondal/,303.0,debit,103590.33 Cr.,sayak  m,8066fa26fd,Subscriptions
+2026-07-25,UPI/DR/657262155747/Google I/UTIB/gpayrecharge@ok/,2250.9,debit,103893.33 Cr.,google i,c7ae2fcd15,Subscriptions
+2026-07-25,UPI/DR/657278924142/ASMA BIB/YESB/q073422555@ybl/U,24.0,debit,106144.23 Cr.,asma bib,2962d90514,Others
+2026-07-25,UPI/DR/657264935498/BISWAJIT/YESB/q382169360@ybl/U,120.0,debit,106168.23 Cr.,biswajit,9cd5dfa778,Tea and ciggaretts
+2026-07-25,UPI/DR/657278834853/PIJUSH K/YESB/q996429988@ybl/U,261.0,debit,106288.23 Cr.,pijush k,8dc2e862eb,Others
+2026-07-24,UPI/DR/620516156398/KUNAL PA/YESB/paytm.s2fz8s6@p/,25.0,debit,106549.23 Cr.,kunal pa,8786eafba4,Others
+2026-07-24,UPI/DR/620507727751/Indian R/SBIN/bdpg2.iruts@sbi/,63.05,debit,106574.23 Cr.,indian r,f43645144c,Transport
+2026-07-24,UPI/DR/620549627480/AAMAR KO/HDFC/aamarkolkatamet/,28.5,debit,106637.28 Cr.,aamar ko,b0721785da,Transport
+2026-07-24,UPI/DR/620542323510/SOMA MAJ/YESB/paytmqr6qlhmj@p/,13.0,debit,106665.78 Cr.,soma maj,dcb87a0e64,Tea and ciggaretts
+2026-07-24,UPI/DR/620568419679/SOMA MAJ/YESB/paytmqr6qlhmj@p/,48.0,debit,106678.78 Cr.,soma maj,2126330e15,Tea and ciggaretts
+2026-07-24,UPI/DR/620523317418/Sibaji M/YESB/paytm.s21k8ab@p/,90.0,debit,106726.78 Cr.,sibaji m,3a65ba8d26,Others
+2026-07-24,UPI/DR/620515662669/SHUVODEE/HDFC/9775000755@upi/U,200.0,debit,106816.78 Cr.,shuvodee,1ef368ba79,Others
+2026-07-24,UPI/CR/125304067684/SHUVODEE/HDFC/9775000755@upi/N,94.0,credit,107016.78 Cr.,shuvodee,a0fcceb1c0,Others
+2026-07-24,UPI/DR/620510238302/AISHWARY/HDFC/6297253978@axl/U,20.0,debit,106922.78 Cr.,aishwary,d2f9579e19,Food
+2026-07-24,UPI/DR/657113089740/SOMA MAJ/YESB/paytmqr6qlhmj@p/,48.0,debit,106942.78 Cr.,soma maj,76da946699,Tea and ciggaretts
+2026-07-24,UPI/DR/657128576436/DEBASISH/SBIN/debasish.mohaja/,390.0,debit,106990.78 Cr.,debasish,b36cde5ad5,Others
+2026-07-24,UPI/DR/657102387375/SOMA MAJ/YESB/paytmqr6qlhmj@p/,19.0,debit,107380.78 Cr.,soma maj,bf1057d5a3,Tea and ciggaretts
+2026-07-23,UPI/DR/657077357981/SODA BAZ/UTIB/gpay-1124744912/,23.0,debit,107399.78 Cr.,soda baz,b45fd33a25,Others
+2026-07-23,UPI/DR/657005560507/Mr BISWA/YESB/q764905967@ybl/U,55.0,debit,107422.78 Cr.,mr biswa,cc1a8575eb,Others
+2026-07-23,UPI/DR/657063870364/SAMRAT D/YESB/paytmqr1pv6x9uk/,13.0,debit,107477.78 Cr.,samrat d,d92d2ab186,Others
+2026-07-23,UPI/DR/657042958226/GAJENDRA/YESB/paytm.s24j1uq@p/,50.0,debit,107490.78 Cr.,gajendra,7b0e37ff60,Others
+2026-07-23,UPI/DR/657059881184/SOMA MAJ/YESB/paytmqr6qlhmj@p/,13.0,debit,107540.78 Cr.,soma maj,2d62681284,Tea and ciggaretts
+2026-07-23,UPI/DR/657069726793/SOMA  MA/YESB/q746579308@ybl/U,49.0,debit,107553.78 Cr.,soma  ma,6d1e9152e7,Others
+2026-07-23,UPI/CR/141418617465/ANIRBANG/UTIB/9800487806@upi/N,147.0,credit,107602.78 Cr.,anirbang,507e303607,Others
+2026-07-23,UPI/DR/657047029345/SOURADIY/YESB/paytm.s1knq0b@p/,172.0,debit,107455.78 Cr.,souradiy,002d0c9d20,Others
+2026-07-23,UPI/DR/657048816819/Rina Ran/YESB/paytm.s1sg3tx@p/,150.0,debit,107627.78 Cr.,rina ran,b5849c6b7f,Others
+2026-07-23,UPI/DR/657070509304/Dharmraj/AIRP/8697958298@ybl/U,20.0,debit,107777.78 Cr.,dharmraj,d04192d40c,Others
+2026-07-23,UPI/DR/657079605627/SOMA  MA/YESB/q746579308@ybl/U,48.0,debit,107797.78 Cr.,soma  ma,3326633284,Others
+2026-07-23,UPI/DR/657043914779/SOMA  MA/YESB/q746579308@ybl/U,19.0,debit,107845.78 Cr.,soma  ma,7014b5553f,Others
+2026-07-22,UPI/DR/620360781876/DIPAK RA/YESB/paytm.s2v0gxn@p/,48.0,debit,107864.78 Cr.,dipak ra,cdd93b85a8,Others
+2026-07-22,UPI/DR/620377677255/SOMA MAJ/YESB/paytmqr6qlhmj@p/,48.0,debit,107912.78 Cr.,soma maj,59288e1559,Tea and ciggaretts
+2026-07-22,UPI/DR/620393531892/SUKHENDU/YESB/paytmqr5d3rej@p/,13.0,debit,107960.78 Cr.,sukhendu,449f1310ad,Others
+2026-07-22,UPI/DR/620361662428/Sibaji M/YESB/paytm.s21k8ab@p/,90.0,debit,107973.78 Cr.,sibaji m,59acc38dc7,Others
+2026-07-22,UPI/DR/620380679183/SOMA MAJ/YESB/paytmqr6qlhmj@p/,48.0,debit,108063.78 Cr.,soma maj,48c0c6ae24,Tea and ciggaretts
+2026-07-22,UPI/DR/620389159824/SOMA MAJ/YESB/paytmqr6qlhmj@p/,19.0,debit,108111.78 Cr.,soma maj,4eb3df6660,Tea and ciggaretts
+2026-07-21,UPI/DR/656825885253/ZEPTO MA/HDFC/zeptomarketplac/,257.0,debit,108130.78 Cr.,zepto ma,80dc676450,groceries
+2026-07-21,UPI/DR/656812384151/BIMAL  M/YESB/q556909551@ybl/U,13.0,debit,108387.78 Cr.,bimal  m,306d512b10,Others
+2026-07-21,UPI/DR/656881563109/TARUN GH/YESB/paytm.s22q2ru@p/,33.0,debit,108400.78 Cr.,tarun gh,f35dbb58d9,Tea and ciggaretts
+2026-07-21,UPI/DR/620206310415/MITALI B/YESB/paytm.s21r5w5@p/,33.0,debit,108433.78 Cr.,mitali b,84d27c56ad,Others
+2026-07-21,UPI/DR/656820944528/Bidyut K/YESB/paytm.s2f0u19@p/,48.0,debit,108466.78 Cr.,bidyut k,0c4ebd247b,Others
+2026-07-21,UPI/DR/620265003273/SUKHENDU/YESB/paytmqr5d3rej@p/,13.0,debit,108514.78 Cr.,sukhendu,73d6f36de2,Others
+2026-07-21,UPI/DR/656865623000/Sibaji M/YESB/paytm.s21k8ab@p/,110.0,debit,108527.78 Cr.,sibaji m,8b4f2b8f41,Others
+2026-07-21,UPI/DR/656897638919/MITALI B/YESB/paytm.s21r5w5@p/,48.0,debit,108637.78 Cr.,mitali b,1046443b24,Others
+2026-07-21,UPI/DR/620234505700/TARUN GH/YESB/paytm.s22q2ru@p/,29.0,debit,108685.78 Cr.,tarun gh,52e4cc5617,Tea and ciggaretts
+2026-07-21,UPI/DR/620232747809/AAMAR KO/HDFC/aamarkolkatamet/,28.5,debit,108714.78 Cr.,aamar ko,37b04e4f38,Transport
+2026-07-21,UPI/DR/620278396454/Indian R/SBIN/bdpg2.iruts@sbi/,63.05,debit,108743.28 Cr.,indian r,3c6d93b4c1,Transport
+2026-07-20,UPI/DR/620196595738/TARAK DH/UNBA/bharatpe.9q0b0n/,125.0,debit,108806.33 Cr.,tarak dh,b094ccb375,Others
+2026-07-20,UPI/DR/620146295182/JYOTSNA/YESB/q375188893@ybl/UP,30.0,debit,108931.33 Cr.,jyotsna,8a2f483154,Others
+2026-07-20,UPI/DR/620134676312/KOUSHIK/YESB/q813271430@ybl/UP,20.0,debit,108961.33 Cr.,koushik,9466670c2d,Others
+2026-07-20,UPI/DR/620178477848/PIJUSH K/YESB/q996429988@ybl/U,197.0,debit,108981.33 Cr.,pijush k,1634393ad0,Others
+2026-07-20,ACH/BD- UTIMF SMS/30256,1000.0,debit,109178.33 Cr.,ach/bd- utimf,a18113d46a,Others
+2026-07-19,UPI/DR/656663698172/BISWAJIT/YESB/q382169360@ybl/U,120.0,debit,110178.33 Cr.,biswajit,bbd44551f8,Tea and ciggaretts
+2026-07-19,UPI/DR/656640092883/PIJUSH K/YESB/q996429988@ybl/U,240.0,debit,110298.33 Cr.,pijush k,c6b04ba85c,Others
+2026-07-19,UPI/DR/620052049151/SHUVODEE/HDFC/9775000755@axis/,258.0,debit,110538.33 Cr.,shuvodee,7932a40fba,Others
+2026-07-19,UPI/DR/656602148610/ASMA BIB/YESB/q073422555@ybl/U,24.0,debit,110796.33 Cr.,asma bib,f8f2fc3e0c,Others
+2026-07-18,UPI/DR/656579321818/DEBASISH/PUNB/gdebasish407-1@/,469.0,debit,110820.33 Cr.,debasish,a6129bc2a9,Others
+2026-07-18,UPI/DR/656570806241/TARAK DH/UNBA/bharatpe.9q0b0n/,43.0,debit,111289.33 Cr.,tarak dh,23fac97ac8,Others
+2026-07-18,UPI/DR/656591908144/ASMA BIB/YESB/q073422555@ybl/U,24.0,debit,111332.33 Cr.,asma bib,6c34351cd2,Others
+2026-07-18,UPI/CR/619967009766/ARNAB  C/CNRB/arnabchatterjee/,169.0,credit,111356.33 Cr.,arnab  c,d8a5ef529c,Others
+2026-07-18,UPI/DR/656567403726/BISWAJIT/YESB/q382169360@ybl/U,345.0,debit,111187.33 Cr.,biswajit,cc8588bd45,Tea and ciggaretts
+2026-07-18,UPI/DR/619940281914/PIJUSH K/YESB/q996429988@ybl/U,335.0,debit,111532.33 Cr.,pijush k,09dc458655,Others
+2026-07-18,UPI/DR/619925481874/Narayan/YESB/paytmqr5vcfrx@p/U,200.0,debit,111867.33 Cr.,narayan,251c604494,Others
+2026-07-18,UPI/DR/619964345544/KUNAL PA/YESB/paytm.s2fz8s6@p/,24.0,debit,112067.33 Cr.,kunal pa,ffdec941a6,Others
+2026-07-18,UPI/DR/619927236836/SUBHO MI/YESB/paytmqr6nf9u2@p/,13.0,debit,112091.33 Cr.,subho mi,ccfc6324d5,Tea and ciggaretts
+2026-07-18,UPI/DR/656546840883/AAMAR KO/HDFC/aamarkolkatamet/,19.0,debit,112104.33 Cr.,aamar ko,d66d301d54,Transport
+2026-07-17,UPI/DR/619887010847/SRABANI/SBIN/srabanisarkar09/U,300.0,debit,112123.33 Cr.,srabani,aa44073952,Personal expenses
+2026-07-17,UPI/DR/619850093399/SHUVODEE/HDFC/9775000755@axis/,302.0,debit,112423.33 Cr.,shuvodee,47c57700e9,Others
+2026-07-17,UPI/DR/656483297169/SUBHO MI/YESB/paytmqr5vj0y9@p/,13.0,debit,112725.33 Cr.,subho mi,1897a4b957,Tea and ciggaretts
+2026-07-17,UPI/DR/656454992438/RAMKRIPA/YESB/paytmqr6v44yv@p/,13.0,debit,112738.33 Cr.,ramkripa,f7ed792242,Others
+2026-07-17,UPI/DR/656412175557/SOMA MAJ/YESB/paytmqr6qlhmj@p/,36.0,debit,112751.33 Cr.,soma maj,3d156058be,Tea and ciggaretts
+2026-07-17,UPI/DR/656490752191/SOMA MAJ/YESB/paytmqr6m8pjo@p/,48.0,debit,112787.33 Cr.,soma maj,019667ddfe,Tea and ciggaretts
+2026-07-17,UPI/DR/656459858916/MRS SAND/YESB/q982889214@ybl/U,13.0,debit,112835.33 Cr.,mrs sand,e3228aeadb,Others
+2026-07-17,UPI/DR/656446057950/Sibaji M/YESB/paytm.s21k8ab@p/,90.0,debit,112848.33 Cr.,sibaji m,343d3629dc,Others
+2026-07-17,UPI/DR/656428156893/SRABANI/SBIN/srabanisarkar09/U,155.0,debit,112938.33 Cr.,srabani,9d182b9af9,Personal expenses
+2026-07-17,UPI/DR/656451844167/SOMA MAJ/YESB/paytmqr6fkm7s@p/,48.0,debit,113093.33 Cr.,soma maj,6cb3635d40,Tea and ciggaretts
+2026-07-17,UPI/DR/656451040088/SOMA  MA/YESB/q746579308@ybl/U,18.0,debit,113141.33 Cr.,soma  ma,bcbb926bc6,Others
+2026-07-17,UPI/DR/656482619854/SUBHO MI/YESB/paytmqr5ck75i@p/,13.0,debit,113159.33 Cr.,subho mi,2de8ea386f,Tea and ciggaretts
+2026-07-16,UPI/DR/656387616415/SUBHO MI/YESB/paytmqr5vj0y9@p/,10.0,debit,113172.33 Cr.,subho mi,b14f3fe619,Tea and ciggaretts
+2026-07-16,UPI/DR/619729464999/SUBHO MI/YESB/paytmqr5vj0y9@p/,13.0,debit,113182.33 Cr.,subho mi,db1543775e,Tea and ciggaretts
+2026-07-16,UPI/DR/656379703875/Goutam/SBIN/8961038571@nyes/UP,13.0,debit,113195.33 Cr.,goutam,24c9e7c54b,Others
+2026-07-16,UPI/DR/656311001848/SOMA MAJ/YESB/paytmqr6qlhmj@p/,23.0,debit,113208.33 Cr.,soma maj,006f7ba235,Tea and ciggaretts
+2026-07-16,UPI/DR/619751673244/SOMA  MA/YESB/q746579308@ybl/U,14.0,debit,113231.33 Cr.,soma  ma,a013fdfdd1,Others
+2026-07-16,UPI/DR/619774033211/SOMA MAJ/YESB/paytmqr6qlhmj@p/,48.0,debit,113245.33 Cr.,soma maj,ef2cdbd1ca,Tea and ciggaretts
+2026-07-16,UPI/DR/619719518157/SOMA MAJ/YESB/paytmqr6qlhmj@p/,18.0,debit,113293.33 Cr.,soma maj,7eb05d608f,Tea and ciggaretts
+2026-07-16,UPI/DR/619780518179/SUBHO MI/YESB/paytmqr5vj0y9@p/,13.0,debit,113311.33 Cr.,subho mi,4ef5982be6,Tea and ciggaretts
+2026-07-15,UPI/DR/656251877908/SUBHO MI/YESB/paytmqr5vj0y9@p/,33.0,debit,113324.33 Cr.,subho mi,f542a7db2e,Tea and ciggaretts
+2026-07-15,UPI/DR/656248561871/V I P SW/YESB/q331715274@ybl/U,20.0,debit,113357.33 Cr.,v i p sw,4010bad7bf,Others
+2026-07-15,UPI/DR/656208891998/SOMA  MA/YESB/q746579308@ybl/U,13.0,debit,113377.33 Cr.,soma  ma,2ace2daf75,Others
+2026-07-15,UPI/DR/656293434534/SUKHENDU/YESB/paytmqr5d3rej@p/,24.0,debit,113390.33 Cr.,sukhendu,9e38b5f7d8,Others
+2026-07-15,UPI/DR/656270723996/Sibaji M/YESB/paytm.s21k8ab@p/,80.0,debit,113414.33 Cr.,sibaji m,5aa80558a1,Others
+2026-07-15,UPI/DR/656270814601/SOMA MAJ/YESB/paytmqr6qlhmj@p/,48.0,debit,113494.33 Cr.,soma maj,1d2e6c4ecd,Tea and ciggaretts
+2026-07-15,UPI/DR/656284705936/SOMA MAJ/YESB/paytmqr6qlhmj@p/,18.0,debit,113542.33 Cr.,soma maj,cc5bec0fa8,Tea and ciggaretts
+2026-07-15,UPI/DR/619690199428/SUBHO MI/YESB/paytmqr5vj0y9@p/,13.0,debit,113560.33 Cr.,subho mi,94f43c9d2f,Tea and ciggaretts
+2026-07-15,ACH/BD- UTIMF SMS/30045,1000.0,debit,113573.33 Cr.,ach/bd- utimf,d47416e3b1,Others
+2026-07-14,UPI/DR/619562494218/SRABANI/SBIN/srabanisarkar09/U,140.0,debit,114573.33 Cr.,srabani,3abef7caa7,Personal expenses
+2026-07-14,UPI/DR/619516359753/MITHU DA/YESB/paytm.s1jpms9@p/,10.0,debit,114713.33 Cr.,mithu da,0eea9d184b,Others
+2026-07-14,UPI/DR/619590678914/MITHU DA/YESB/paytm.s1jpms9@p/,13.0,debit,114723.33 Cr.,mithu da,80c5295950,Others
+2026-07-14,UPI/DR/619558751981/FRIED JU/YESB/paytm.s1vlmz6@p/,100.0,debit,114736.33 Cr.,fried ju,562cc65f17,Others
+2026-07-14,UPI/DR/619552741034/TARUN GH/YESB/paytm.s22q2ru@p/,13.0,debit,114836.33 Cr.,tarun gh,1b58e52543,Tea and ciggaretts
+2026-07-14,UPI/DR/619571171743/SOMA MAJ/YESB/paytmqr6qlhmj@p/,36.0,debit,114849.33 Cr.,soma maj,a7e95fce59,Tea and ciggaretts
+2026-07-14,UPI/DR/619598120197/SRABANI/SBIN/srabanisarkar09/U,120.0,debit,114885.33 Cr.,srabani,8ce4829b8b,Personal expenses
+2026-07-14,UPI/DR/619579402076/ARABINDA/YESB/q535565621@ybl/U,24.0,debit,115005.33 Cr.,arabinda,765501c079,Others
+2026-07-14,UPI/DR/619531211787/Sibaji M/YESB/paytm.s21k8ab@p/,110.0,debit,115029.33 Cr.,sibaji m,8901e2231a,Others
+2026-07-14,UPI/DR/656158791992/Soma Tea/YESB/q746579308@ybl/U,48.0,debit,115139.33 Cr.,soma tea,fb7af6d1a1,Others
+2026-07-14,UPI/DR/656112388599/SOMA MAJ/YESB/paytmqr6qlhmj@p/,18.0,debit,115187.33 Cr.,soma maj,fc2fe5075a,Tea and ciggaretts
+2026-07-14,UPI/DR/656134091882/SUBHO MI/YESB/paytmqr6lijt7@p/,13.0,debit,115205.33 Cr.,subho mi,1782e5396d,Tea and ciggaretts
+2026-07-13,UPI/CR/619490715556/ANIKET L/ICIC/aniket205013-4@/,108.16,credit,115218.33 Cr.,aniket l,50ae6ecaff,Others
+2026-07-13,UPI/DR/656020271226/SUBHO MI/YESB/paytmqr5vj0y9@p/,13.0,debit,115110.17 Cr.,subho mi,4b9f784821,Tea and ciggaretts
+2026-07-13,UPI/DR/656065962885/TARUN GH/YESB/paytm.s22q2ru@p/,13.0,debit,115123.17 Cr.,tarun gh,1054aaace4,Tea and ciggaretts
+2026-07-13,UPI/DR/619458792710/MRS SAND/YESB/q227794510@ybl/U,13.0,debit,115136.17 Cr.,mrs sand,8dee98d438,Others
+2026-07-13,UPI/DR/656078807559/Sibaji M/YESB/paytm.s21k8ab@p/,90.0,debit,115149.17 Cr.,sibaji m,d7ef4eee83,Others
+2026-07-13,UPI/DR/619485868693/SOMA MAJ/YESB/paytmqr6qlhmj@p/,18.0,debit,115239.17 Cr.,soma maj,3e869c196b,Tea and ciggaretts
+2026-07-13,UPI/DR/619495878227/SUBHO MI/YESB/paytmqr6nf9u2@p/,13.0,debit,115257.17 Cr.,subho mi,b448036501,Tea and ciggaretts
+2026-07-12,UPI/DR/619364072170/SRABANI/SBIN/srabanisarkar09/U,60.0,debit,115270.17 Cr.,srabani,0482c9c581,Personal expenses
+2026-07-12,UPI/DR/619384326173/SUBHO MI/YESB/paytmqr5vj0y9@p/,13.0,debit,115330.17 Cr.,subho mi,28fa0ecf5a,Tea and ciggaretts
+2026-07-12,UPI/DR/619305820206/V I P SW/YESB/q331715274@ybl/U,70.0,debit,115343.17 Cr.,v i p sw,c68509cb7f,Others
+2026-07-12,UPI/DR/619388018829/RATIKANT/YESB/q715516591@ybl/U,44.0,debit,115413.17 Cr.,ratikant,2c4f898448,Others
+2026-07-12,UPI/DR/619307810476/SONU KUM/YESB/paytm.s29cepk@p/,13.0,debit,115457.17 Cr.,sonu kum,62df7a2c74,Others
+2026-07-12,UPI/DR/619349803640/param pe/UTIB/pinelabs.103965/,150.0,debit,115470.17 Cr.,param pe,5be728868b,Others
+2026-07-12,UPI/DR/655995596636/Deepak K/SBIN/6205366371@ibl/U,173.0,debit,115620.17 Cr.,deepak k,28f6c38e80,Others
+2026-07-12,UPI/DR/619367297594/SWIGGY I/ICIC/swiggyinstamart/,158.0,debit,115793.17 Cr.,swiggy i,806353ccb4,Food
+2026-07-11,UPI/DR/655873043198/AISHWARY/HDFC/6297253978@axl/U,352.0,debit,115951.17 Cr.,aishwary,08be9144c8,Food
+2026-07-11,UPI/DR/655883434081/TANUMAY/YESB/q670083878@ybl/UP,24.0,debit,116303.17 Cr.,tanumay,45e91e4d38,Others
+2026-07-11,UPI/DR/655810927653/GOPAL SH/BKID/boim-4038697602/,13.0,debit,116327.17 Cr.,gopal sh,fce840a078,Others
+2026-07-11,UPI/DR/655829533312/NAWSHER/YESB/paytmqr5d2aqg@p/U,263.0,debit,116340.17 Cr.,nawsher,c488d8feec,Others
+2026-07-11,UPI/DR/126122602576/SUBHO MI/YESB/paytmqr5vj0y9@p/,24.0,debit,116603.17 Cr.,subho mi,f1d7f15cc6,Tea and ciggaretts
+2026-07-11,UPI/DR/619290394471/SRABANI/SBIN/srabanisarkar09/U,225.0,debit,116627.17 Cr.,srabani,b35151d037,Personal expenses
+2026-07-11,UPI/DR/619217965273/SRABANI/SBIN/srabanisarkar09/U,300.0,debit,116852.17 Cr.,srabani,baddf2b613,Personal expenses
+2026-07-11,UPI/DR/619257721219/SRABANI/SBIN/srabanisarkar09/U,100.0,debit,117152.17 Cr.,srabani,15d4e060d7,Personal expenses
+2026-07-10,UPI/DR/619193014644/SUBHO MI/YESB/paytmqr5vj0y9@p/,13.0,debit,117252.17 Cr.,subho mi,4a30d009ab,Tea and ciggaretts
+2026-07-10,UPI/DR/655709171428/AISHWARY/HDFC/aishwarya.roy2k/,13.0,debit,117265.17 Cr.,aishwary,d224a148d1,Food
+2026-07-10,UPI/DR/655732032176/MRS SAND/YESB/q577766469@ybl/U,24.0,debit,117278.17 Cr.,mrs sand,7520c8f88a,Others
+2026-07-10,UPI/DR/655775639139/AISHWARY/HDFC/aishwarya.roy2k/,90.0,debit,117302.17 Cr.,aishwary,dbb6fd4a40,Food
+2026-07-10,UPI/DR/655722326061/SOMA MAJ/YESB/paytmqr6fkm7s@p/,48.0,debit,117392.17 Cr.,soma maj,249c3778f5,Tea and ciggaretts
+2026-07-10,UPI/DR/655773406175/SOMA MAJ/YESB/paytmqr6qlhmj@p/,23.0,debit,117440.17 Cr.,soma maj,eb67270273,Tea and ciggaretts
+2026-07-10,UPI/DR/655711020372/SUBHO MI/YESB/paytmqr5vj0y9@p/,13.0,debit,117463.17 Cr.,subho mi,de7e0a8eb8,Tea and ciggaretts
+2026-07-10,ACH/HDFCMF 10072026 CAMS/39779,2500.0,debit,117476.17 Cr.,ach/hdfcmf cams/,723da8ce0e,Others
+2026-07-10,ACH/BD- UTIMF SMS/39706,1000.0,debit,119976.17 Cr.,ach/bd- utimf,2253f9cbc3,Others
+2026-07-09,UPI/DR/619098981805/SRABANI/SBIN/srabanisarkar09/U,236.0,debit,120976.17 Cr.,srabani,d1ad2a16f0,Personal expenses
+2026-07-09,UPI/DR/619022468050/TARUN GH/YESB/q138152811@ybl/U,13.0,debit,121212.17 Cr.,tarun gh,266646e53a,Tea and ciggaretts
+2026-07-09,UPI/DR/619055237932/MRS SAND/YESB/q227794510@ybl/U,24.0,debit,121225.17 Cr.,mrs sand,4207ec0706,Others
+2026-07-09,UPI/DR/619055420088/AISHWARY/HDFC/aishwarya.roy2k/,20.0,debit,121249.17 Cr.,aishwary,0c12018650,Food
+2026-07-09,UPI/DR/619011508883/SANGITA/YESB/paytm.s21o3qn@p/U,105.0,debit,121269.17 Cr.,sangita,338338e284,Others
+2026-07-09,UPI/DR/655604284015/SOMA MAJ/YESB/paytmqr6qlhmj@p/,7.0,debit,121374.17 Cr.,soma maj,69692cb8da,Tea and ciggaretts
+2026-07-09,UPI/DR/619079307146/SOMA MAJ/YESB/paytmqr6qlhmj@p/,48.0,debit,121381.17 Cr.,soma maj,615c345042,Tea and ciggaretts
+2026-07-09,UPI/DR/619067703926/SOMA  MA/YESB/q746579308@ybl/U,54.0,debit,121429.17 Cr.,soma  ma,bc3c27a672,Others
+2026-07-09,UPI/DR/655638683017/SOMA MAJ/YESB/paytmqr6m8pjo@p/,18.0,debit,121483.17 Cr.,soma maj,70f671e5e4,Tea and ciggaretts
+2026-07-09,UPI/DR/655682794931/SUBHO MI/YESB/paytmqr5vj0y9@p/,13.0,debit,121501.17 Cr.,subho mi,d501e0a7e6,Tea and ciggaretts
+2026-07-08,UPI/DR/655507865973/SUBHO MI/YESB/paytmqr5vj0y9@p/,13.0,debit,121514.17 Cr.,subho mi,dde2fc8948,Tea and ciggaretts
+2026-07-08,UPI/DR/655518347638/TARUN GH/YESB/q138152811@ybl/U,26.0,debit,121527.17 Cr.,tarun gh,27e4379dac,Tea and ciggaretts
+2026-07-08,UPI/CR/125964217465/SAYAN DA/HDFC/sayandas1726@ok/,108.17,credit,121553.17 Cr.,sayan da,bf78d7937e,Others
+2026-07-08,UPI/DR/618978208455/SOMA MAJ/YESB/paytmqr6m8pjo@p/,48.0,debit,121445.0 Cr.,soma maj,dd59192a30,Tea and ciggaretts
+2026-07-08,UPI/DR/618948099133/MRS SAND/YESB/q982889214@ybl/U,13.0,debit,121493.0 Cr.,mrs sand,feab0ac072,Others
+2026-07-08,UPI/DR/655502409036/Sibaji M/YESB/paytm.s21k8ab@p/,90.0,debit,121506.0 Cr.,sibaji m,f4ebc49068,Others
+2026-07-08,UPI/DR/618933192188/SOMA  MA/YESB/q746579308@ybl/U,48.0,debit,121596.0 Cr.,soma  ma,0039cf6137,Others
+2026-07-08,UPI/DR/618944978430/SOMA MAJ/YESB/paytmqr6qlhmj@p/,18.0,debit,121644.0 Cr.,soma maj,18e8074548,Tea and ciggaretts
+2026-07-08,UPI/DR/618987071929/SUBHO MI/YESB/paytmqr5vj0y9@p/,13.0,debit,121662.0 Cr.,subho mi,5d8f14f78a,Tea and ciggaretts
+2026-07-07,UPI/DR/618833536253/MITHU DA/YESB/paytm.s1jpms9@p/,13.0,debit,121675.0 Cr.,mithu da,ab784daa65,Others
+2026-07-07,UPI/DR/618876240720/FALTU CH/UTIB/9038913251-1@ok/,60.0,debit,121688.0 Cr.,faltu ch,69218f2dee,Others
+2026-07-07,UPI/DR/618839334344/AISHWARY/HDFC/aishwarya.roy2k/,48.0,debit,121748.0 Cr.,aishwary,e168cf8591,Food
+2026-07-07,UPI/DR/618850316062/SOMA MAJ/YESB/paytmqr6m8pjo@p/,36.0,debit,121796.0 Cr.,soma maj,52a604f93b,Tea and ciggaretts
+2026-07-07,UPI/DR/655411489783/SUKHENDU/YESB/paytmqr5d3rej@p/,13.0,debit,121832.0 Cr.,sukhendu,9ef69720ce,Others
+2026-07-07,UPI/DR/618821068440/Sibaji M/YESB/paytm.s21k8ab@p/,60.0,debit,121845.0 Cr.,sibaji m,d3b9f473c0,Others
+2026-07-07,UPI/DR/655412274731/SOMA MAJ/YESB/paytmqr6fkm7s@p/,48.0,debit,121905.0 Cr.,soma maj,638a73c431,Tea and ciggaretts
+2026-07-07,UPI/DR/618837347228/SOMA  MA/YESB/q746579308@ybl/U,25.0,debit,121953.0 Cr.,soma  ma,66c5587e31,Others
+2026-07-06,UPI/DR/655350321265/KRISHNA/YESB/paytm.s1ip6os@p/U,39.0,debit,121978.0 Cr.,krishna,4a91438ba5,Others
+2026-07-06,UPI/DR/655380039456/Swiggy L/UTIB/swiggy1online.g/,161.0,debit,122017.0 Cr.,swiggy l,7676cd590c,Food
+2026-07-06,UPI/DR/618708343114/GITA RAN/UCBA/30980110029886@/,7574.4,debit,122178.0 Cr.,gita ran,1614f090a3,Rent
+2026-07-06,UPI/DR/655373231749/KRISHNA/YESB/paytm.s1ip6os@p/U,33.0,debit,129752.4 Cr.,krishna,879842fa08,Others
+2026-07-06,UPI/DR/655313822098/SHOVON N/YESB/q222349550@ybl/U,20.0,debit,129785.4 Cr.,shovon n,acc2a7e81e,Others
+2026-07-06,UPI/DR/655338013102/SOMA MAJ/YESB/paytmqr6qlhmj@p/,19.0,debit,129805.4 Cr.,soma maj,f9f0fac30a,Tea and ciggaretts
+2026-07-06,UPI/DR/655367801074/SOMA MAJ/YESB/paytmqr6qlhmj@p/,48.0,debit,129824.4 Cr.,soma maj,c372722c67,Tea and ciggaretts
+2026-07-06,UPI/DR/618781085822/Sibaji M/YESB/paytm.s21k8ab@p/,90.0,debit,129872.4 Cr.,sibaji m,67025b5aa2,Others
+2026-07-06,UPI/DR/618785461088/SOMA MAJ/YESB/paytmqr6qlhmj@p/,29.0,debit,129962.4 Cr.,soma maj,a4c4a46ca6,Tea and ciggaretts
+2026-07-06,UPI/DR/618703777326/PINTU JA/YESB/q496503711@ybl/U,13.0,debit,129991.4 Cr.,pintu ja,c8c4d1d9d4,Others
+2026-07-06,ACH/BD- UTIMF SMS/39448,1000.0,debit,130004.4 Cr.,ach/bd- utimf,948049f5f0,Others
+2026-07-05,UPI/CR/618653312913/SAYAK  M/SBIN/sayak2000mondal/,526.0,credit,131004.4 Cr.,sayak  m,6e52ceabfa,Subscriptions
+2026-07-05,UPI/DR/655257565878/Amazon I/YESB/amazon@yapl/You,526.0,debit,130478.4 Cr.,amazon i,21a6983b8d,Shopping
+2026-07-05,UPI/DR/618606740424/TARAK DH/YESB/bharatpe9072748/,45.0,debit,131004.4 Cr.,tarak dh,cf6058ce0e,Others
+2026-07-05,UPI/DR/618675330127/BISWAJIT/YESB/q382169360@ybl/U,80.0,debit,131049.4 Cr.,biswajit,6530bd2dc6,Tea and ciggaretts
+2026-07-05,UPI/DR/618649931377/PIJUSH K/YESB/q996429988@ybl/U,254.0,debit,131129.4 Cr.,pijush k,6483f14c5a,Others
+2026-07-05,SMS CHRG FOR:01-04-2026to30-06-2026,17.7,debit,131383.4 Cr.,sms chrg,083eb8ff60,Others
+2026-07-04,UPI/DR/655136331568/JYOTSNA/YESB/q375188893@ybl/UP,110.0,debit,131401.1 Cr.,jyotsna,342ec3e3d5,Others
+2026-07-04,UPI/DR/655198422002/Raju Sar/YESB/paytm.s26ulhr@p/,160.0,debit,131511.1 Cr.,raju sar,9699d3cfa6,Others
+2026-07-04,UPI/DR/655181515608/BISWAJIT/YESB/q382169360@ybl/U,90.0,debit,131671.1 Cr.,biswajit,b4a8b22218,Tea and ciggaretts
+2026-07-04,UPI/DR/655123921234/PIJUSH K/YESB/q996429988@ybl/U,254.0,debit,131761.1 Cr.,pijush k,20138bd47d,Others
+2026-07-04,UPI/DR/655135110826/Narayan/YESB/paytmqr5vcfrw@p/U,200.0,debit,132015.1 Cr.,narayan,becd90fc1b,Others
+2026-07-04,UPI/DR/618557937532/ASMA BIB/YESB/q875897247@ybl/U,34.0,debit,132215.1 Cr.,asma bib,7fa19f0bc4,Others
+2026-07-04,ATM WDR 1394 PNB \JAILKHANA MORE           \ BARDH,5000.0,debit,132249.1 Cr.,atm wdr,4cc987e7d5,Cash Withdrawal
+2026-07-03,UPI/DR/618422930869/SANDIP K/YESB/paytm.s23iz22@p/,14.0,debit,137249.1 Cr.,sandip k,54113a76aa,Others
+2026-07-03,UPI/DR/618408645734/MINTU MA/YESB/q219016121@ybl/U,13.0,debit,137263.1 Cr.,mintu ma,3159652103,Others
+2026-07-03,UPI/DR/655004789825/AAMAR KO/HDFC/aamarkolkatamet/,28.5,debit,137276.1 Cr.,aamar ko,d525f602ec,Transport
+2026-07-03,UPI/DR/618400693782/SOMA MAJ/YESB/paytmqr6m8pjo@p/,13.0,debit,137304.6 Cr.,soma maj,c1f9897116,Tea and ciggaretts
+2026-07-03,UPI/CR/661965617674/Ujjal  S/SBIN/7ujjal@ybl/Payme,50.0,credit,137317.6 Cr.,ujjal  s,a32a4cab56,Food
+2026-07-03,UPI/DR/618496411038/SOMA MAJ/YESB/paytmqr6qlhmj@p/,48.0,debit,137267.6 Cr.,soma maj,3030401166,Tea and ciggaretts
+2026-07-03,UPI/DR/618495262341/SANGITA/YESB/paytm.s21o3qn@p/U,90.0,debit,137315.6 Cr.,sangita,5779a520c0,Others
+2026-07-03,UPI/DR/618481558962/AVIJIT T/HDFC/vyapar.17708384/,85.0,debit,137405.6 Cr.,avijit t,a88f10b100,Others
+2026-07-03,UPI/DR/618480924261/SOMA MAJ/YESB/paytmqr6m8pjo@p/,48.0,debit,137490.6 Cr.,soma maj,eb5d4f0430,Tea and ciggaretts
+2026-07-03,UPI/DR/618471195045/TARUN GH/YESB/q782850549@ybl/U,18.0,debit,137538.6 Cr.,tarun gh,26a799e36e,Tea and ciggaretts
+2026-07-02,UPI/DR/654946541797/MD KAZIM/YESB/q345338102@ybl/U,110.0,debit,137556.6 Cr.,md kazim,a59645df12,Others
+2026-07-02,UPI/DR/654981339235/ASIT NAS/YESB/paytmqr6vzmsu@p/,13.0,debit,137666.6 Cr.,asit nas,bb8e3e2fe2,Others
+2026-07-02,UPI/DR/654919827599/SANJURAN/YESB/paytm.s1fgv3y@p/,13.0,debit,137679.6 Cr.,sanjuran,5795de53ad,Others
+2026-07-02,UPI/DR/618312084223/SRABANI/SBIN/srabanisarkar09/U,92.0,debit,137692.6 Cr.,srabani,48680c5b1a,Personal expenses
+2026-07-02,UPI/DR/618346359070/SOMA MAJ/YESB/paytmqr6qlhmj@p/,39.0,debit,137784.6 Cr.,soma maj,00fe350d3f,Tea and ciggaretts
+2026-07-02,UPI/DR/618370086051/SRABANI/SBIN/srabanisarkar09/U,100.0,debit,137823.6 Cr.,srabani,f42fd85b0c,Personal expenses
+2026-07-02,UPI/CR/979231041836/GOOGLE I/UTIB/goog-payments@a/,5.0,credit,137923.6 Cr.,google i,90e723496b,Subscriptions
+2026-07-02,UPI/DR/618332324653/SUKHENDU/YESB/paytmqr5d3rej@p/,13.0,debit,137918.6 Cr.,sukhendu,acd9592675,Others
+2026-07-02,UPI/DR/618332281096/Sibaji M/YESB/paytm.s1gebs3@p/,130.0,debit,137931.6 Cr.,sibaji m,5b6591071b,Others
+2026-07-02,UPI/DR/618319998096/SOMA  MA/YESB/q746579308@ybl/U,48.0,debit,138061.6 Cr.,soma  ma,1d3db75d91,Others
+2026-07-02,UPI/DR/618311148477/SOMA MAJ/YESB/paytmqr6m8pjo@p/,13.0,debit,138109.6 Cr.,soma maj,cd2c573020,Tea and ciggaretts
+2026-07-01,UPI/DR/618266059438/KRISHNA/YESB/paytm.s1ip6os@p/U,53.0,debit,138122.6 Cr.,krishna,de77f90d0a,Others
+2026-07-01,UPI/DR/618292927775/RAVI  KU/YESB/q075045575@ybl/U,13.0,debit,138175.6 Cr.,ravi  ku,cc70f8bdac,Others
+2026-07-01,UPI/DR/618292940209/Arobindu/FDRL/bharatpe.9o0r0j/,13.0,debit,138188.6 Cr.,arobindu,54fc22bccd,Others
+2026-07-01,UPI/CR/192623573275/SRABANIS/HDFC/6295751259@upi/N,45.0,credit,138201.6 Cr.,srabanis,5e90b5e144,Personal expenses
+2026-07-01,UPI/DR/618292747362/BANCHHAR/ICIC/ibkpos.ep197134/,91.0,debit,138156.6 Cr.,banchhar,aa2bbe05cb,Others
+2026-07-01,UPI/DR/618291699854/SOMA MAJ/YESB/paytmqr6qlhmj@p/,13.0,debit,138247.6 Cr.,soma maj,95f1b57f39,Tea and ciggaretts
+2026-07-01,UPI/DR/618256430213/SOMA  MA/YESB/q746579308@ybl/U,46.0,debit,138260.6 Cr.,soma  ma,64d07d8e64,Others
+2026-07-01,UPI/DR/618273209225/Vikas Ch/YESB/paytm.s228m7x@p/,48.0,debit,138306.6 Cr.,vikas ch,46301329a7,Others
+2026-07-01,UPI/DR/618268121400/Vikas Ch/YESB/paytm.s228m7x@p/,13.0,debit,138354.6 Cr.,vikas ch,74abb55480,Others
+2026-07-01,UPI/DR/618251111399/SOMA MAJ/YESB/paytmqr6qlhmj@p/,18.0,debit,138367.6 Cr.,soma maj,5e6729283d,Tea and ciggaretts
+2026-07-01,UPI/DR/618249596495/KRISHNA/YESB/paytm.s1ip6os@p/U,5.0,debit,138385.6 Cr.,krishna,81e6996d7b,Others

@@ -1,3 +1,28 @@
+# Finance AI
+
+## How to Run Locally
+
+This project consists of a React frontend and a FastAPI backend. You need to run both to use the full application.
+
+### 1. Start the Backend API (Python)
+Ensure your virtual environment is activated and dependencies are installed (`fastapi`, `uvicorn`, etc.).
+```bash
+# From the root directory
+cd app
+uvicorn api:app --host 0.0.0.0 --port 8000 --reload
+```
+The backend API will run on `http://localhost:8000`.
+
+### 2. Start the Frontend (React)
+Ensure Node.js is installed and you have run `npm install` inside the `frontend` directory.
+```bash
+# From the root directory
+cd frontend
+npm run dev
+```
+The frontend dashboard will be available at `http://localhost:5173`.
+
+---
 
 ### Dependency Management
 

@@ -13,7 +13,7 @@ from ai.financial_advisor import generate_ai_advice
 
 OUTPUT_FILE = "categorized_transactions.csv"
 
-df = parse_transactions("PNB_Statement_Jan2026.xlsx")
+df = parse_transactions("PNB_Statement_Jul2026.xlsx")
 
 df["merchant"] = df["description"].apply(extract_merchant)
 df["transaction_id"] = df.apply(generate_transaction_id, axis=1)
