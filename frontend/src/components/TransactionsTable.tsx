@@ -497,7 +497,7 @@ export function TransactionsTable({
           </table>
         ) : (
           /* GROUPED BY MERCHANT VIEW */
-          <div style={{ display: 'flex', flexDirection: 'column' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', minWidth: '650px' }}>
             {/* Header row */}
             <div style={{ display: 'flex', background: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)', padding: '0.75rem 1.5rem', fontWeight: 600, color: 'var(--text-secondary)', fontSize: '0.8rem', textTransform: 'uppercase' }}>
               <div style={{ flex: 2 }}>Merchant</div>
