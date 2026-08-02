@@ -1,4 +1,3 @@
-import React from 'react';
 import { Sparkles, TrendingUp, AlertTriangle } from 'lucide-react';
 
 export interface Insight {

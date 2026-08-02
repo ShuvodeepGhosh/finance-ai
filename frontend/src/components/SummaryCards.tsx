@@ -1,5 +1,3 @@
-import React from 'react';
-
 interface SummaryData {
   totalIncome: number;
   totalExpense: number;

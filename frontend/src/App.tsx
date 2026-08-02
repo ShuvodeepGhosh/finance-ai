@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import axios from 'axios';
 import { UploadSection } from './components/UploadSection';
 import { SummaryCards } from './components/SummaryCards';
@@ -8,7 +8,7 @@ import { TransactionsTable } from './components/TransactionsTable';
 import type { Transaction } from './components/TransactionsTable';
 import { AIInsights } from './components/AIInsights';
 import type { Insight } from './components/AIInsights';
-import { Download, CheckSquare } from 'lucide-react';
+import { Download } from 'lucide-react';
 import './index.css';
 
 function App() {

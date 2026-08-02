@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo } from 'react';
+import type { ChangeEvent } from 'react';
 import { 
   ChevronLeft, 
   ChevronRight, 
@@ -15,6 +16,7 @@ export interface Transaction {
   id: string;
   date: string;
   description: string;
+  merchant?: string;
   amount: number;
   type: string;
   category: string;
@@ -162,7 +164,7 @@ export function TransactionsTable({
     return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(Math.abs(amount));
   };
 
-  const handleCategoryChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+  const handleCategoryChange = (e: ChangeEvent<HTMLSelectElement>) => {
     setSelectedCategory(e.target.value);
     setCurrentPage(1);
   };
