@@ -477,4 +477,78 @@ body {
   font-size: 0.85rem;
 }
 
+/* Responsive adjustments for mobile and tablets */
+.menu-toggle-btn {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .menu-toggle-btn {
+    display: block !important;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -260px;
+    bottom: 0;
+    z-index: 100;
+    transition: left 0.3s ease;
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.1);
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+
+  .sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    z-index: 99;
+  }
+
+  .topbar {
+    padding: 0 1.25rem;
+  }
+
+  .dashboard-container {
+    padding: 1.25rem;
+    gap: 1.25rem;
+  }
+
+  .main-content {
+    width: 100vw;
+  }
+
+  /* Make summary values slightly smaller on mobile */
+  .summary-card-value {
+    font-size: 1.4rem;
+  }
+
+  /* Segmented controller styling wrap on mobile */
+  .toggle-group {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Hide Flags column in transaction table on small screens */
+  .transactions-table th:nth-child(6),
+  .transactions-table td:nth-child(6) {
+    display: none;
+  }
+
+  /* Hide Date column on very small screens to fit description and amount */
+  .transactions-table th:nth-child(2),
+  .transactions-table td:nth-child(2) {
+    display: none;
+  }
+}
+
 

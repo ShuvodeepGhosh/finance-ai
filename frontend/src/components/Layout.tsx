@@ -1,5 +1,5 @@
-import React from 'react';
-import { PiggyBank, User, BarChart3, Receipt } from 'lucide-react';
+import { useState } from 'react';
+import { PiggyBank, User, BarChart3, Receipt, Menu, X } from 'lucide-react';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -9,19 +9,48 @@ interface LayoutProps {
 }
 
 export function Layout({ children, activeTab, onTabChange, hasData }: LayoutProps) {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
   return (
     <div className="app-layout">
+      {/* Sidebar overlay backdrop for mobile */}
+      {sidebarOpen && (
+        <div 
+          className="sidebar-overlay" 
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+
       {/* Left Navigation Sidebar */}
-      <aside className="sidebar">
-        <div className="sidebar-header">
-          <PiggyBank color="var(--accent-color)" size={24} />
-          <h2>Finance AI</h2>
+      <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
+        <div className="sidebar-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            <PiggyBank color="var(--accent-color)" size={24} />
+            <h2>Finance AI</h2>
+          </div>
+          {/* Close button inside sidebar for mobile */}
+          <button 
+            className="menu-toggle-btn"
+            onClick={() => setSidebarOpen(false)}
+            style={{
+              background: 'transparent',
+              border: 'none',
+              color: 'var(--text-secondary)',
+              cursor: 'pointer',
+              padding: '0.25rem'
+            }}
+          >
+            <X size={20} />
+          </button>
         </div>
         
         <nav style={{ flex: 1 }}>
           <div 
             className={`nav-item ${activeTab === 'dashboard' ? 'active' : ''}`}
-            onClick={() => onTabChange('dashboard')}
+            onClick={() => {
+              onTabChange('dashboard');
+              setSidebarOpen(false);
+            }}
           >
             <BarChart3 size={18} />
             <span>Dashboard</span>
@@ -32,6 +61,7 @@ export function Layout({ children, activeTab, onTabChange, hasData }: LayoutProp
             onClick={() => {
               if (hasData) {
                 onTabChange('transactions');
+                setSidebarOpen(false);
               }
             }}
             style={{ 
@@ -50,7 +80,22 @@ export function Layout({ children, activeTab, onTabChange, hasData }: LayoutProp
       <main className="main-content">
         {/* Topbar */}
         <header className="topbar">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <button 
+              className="menu-toggle-btn"
+              onClick={() => setSidebarOpen(!sidebarOpen)}
+              style={{
+                background: 'transparent',
+                border: 'none',
+                color: 'var(--text-primary)',
+                cursor: 'pointer',
+                padding: '0.25rem',
+                marginRight: '0.25rem',
+                display: 'none'
+              }}
+            >
+              <Menu size={22} style={{ display: 'block' }} />
+            </button>
             <h2 style={{ fontSize: '1.25rem', fontWeight: 600, margin: 0, color: 'var(--text-primary)' }}>
               {activeTab === 'dashboard' ? 'Financial Dashboard' : 'Transaction Registry'}
             </h2>
