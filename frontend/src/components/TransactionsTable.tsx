@@ -74,6 +74,10 @@ export function TransactionsTable({
   const ITEMS_PER_PAGE = 7;
 
   // Reset selections/filters when new statement transactions are loaded
+  const transactionIdsKey = useMemo(() => {
+    return transactions.map(t => t.id).join(',');
+  }, [transactions]);
+
   useEffect(() => {
     setSelectedCategory('All');
     setSearchQuery('');
@@ -83,7 +87,7 @@ export function TransactionsTable({
     setMerchantSaveRules({});
     setShowAddCategory(false);
     setNewCatName('');
-  }, [transactions]);
+  }, [transactionIdsKey]);
 
   // Compute all available categories (predefined + custom + statement ones)
   const allCategoriesList = useMemo(() => {
