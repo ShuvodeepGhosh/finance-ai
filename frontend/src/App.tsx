@@ -2,7 +2,7 @@ import { useState } from 'react';
 import axios from 'axios';
 import { UploadSection } from './components/UploadSection';
 import { SummaryCards } from './components/SummaryCards';
-import { CategoryExpensesChart, CashFlowTrendChart } from './components/ChartsSection';
+import { CategoryExpensesChart, CashFlowTrendChart, BudgetTrackerCard } from './components/ChartsSection';
 import { Layout } from './components/Layout';
 import { TransactionsTable } from './components/TransactionsTable';
 import type { Transaction } from './components/TransactionsTable';
@@ -18,6 +18,27 @@ function App() {
   const [fileName, setFileName] = useState('');
   const [activeTab, setActiveTab] = useState<'dashboard' | 'transactions'>('dashboard');
   const [customCategories, setCustomCategories] = useState<string[]>([]);
+  const [budgets, setBudgets] = useState<Record<string, number>>(() => {
+    try {
+      const saved = localStorage.getItem('finance_budgets');
+      return saved ? JSON.parse(saved) : {};
+    } catch {
+      return {};
+    }
+  });
+
+  const handleUpdateBudget = (category: string, limit: number) => {
+    setBudgets(prev => {
+      const updated = { ...prev };
+      if (limit <= 0) {
+        delete updated[category];
+      } else {
+        updated[category] = limit;
+      }
+      localStorage.setItem('finance_budgets', JSON.stringify(updated));
+      return updated;
+    });
+  };
 
   // Real data state
   const [summaryData, setSummaryData] = useState<any>(null);
@@ -40,7 +61,7 @@ function App() {
     balance: -1
   });
 
-  const [enableAI, setEnableAI] = useState(true);
+  const [enableAI, setEnableAI] = useState(false);
 
   const handleAddCustomCategory = (newCat: string) => {
     if (newCat && !customCategories.includes(newCat)) {
@@ -233,7 +254,7 @@ function App() {
                     {previewRows.map((row, rowIdx) => {
                       const isSelected = selectedHeaderRow === rowIdx;
                       return (
-                        <tr 
+                        <tr
                           key={rowIdx}
                           onClick={() => {
                             setSelectedHeaderRow(rowIdx);
@@ -284,8 +305,8 @@ function App() {
                   ].map((field) => (
                     <div key={field.key} className="glass-panel" style={{ padding: '1rem', background: 'var(--bg-primary)' }}>
                       <label style={{ display: 'block', fontWeight: 600, marginBottom: '0.5rem', color: 'var(--text-primary)' }}>{field.label}</label>
-                      <select 
-                        value={columnMappings[field.key]} 
+                      <select
+                        value={columnMappings[field.key]}
                         onChange={(e) => {
                           const val = parseInt(e.target.value);
                           setColumnMappings(prev => ({ ...prev, [field.key]: val }));
@@ -316,17 +337,17 @@ function App() {
 
             {/* Actions */}
             <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end', marginTop: '1rem' }}>
-              <button 
+              <button
                 onClick={() => {
                   setMappingRequired(false);
                   setError(null);
-                }} 
+                }}
                 style={{ background: 'transparent', border: '1px solid var(--border-color)', color: 'var(--text-primary)', padding: '0.75rem 1.5rem', borderRadius: '8px', cursor: 'pointer', fontWeight: 500 }}
               >
                 Cancel
               </button>
-              <button 
-                className="btn" 
+              <button
+                className="btn"
                 onClick={handleConfirmMapping}
                 disabled={loading || selectedHeaderRow === null || Object.values(columnMappings).some(v => v < 0)}
                 style={{ opacity: (loading || selectedHeaderRow === null || Object.values(columnMappings).some(v => v < 0)) ? 0.6 : 1 }}
@@ -356,14 +377,14 @@ function App() {
           {hasData && (
             <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }} className="no-print">
               <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', color: 'var(--text-secondary)', fontWeight: 500 }}>
-                <input 
-                  type="checkbox" 
-                  checked={enableAI} 
+                <input
+                  type="checkbox"
+                  checked={enableAI}
                   onChange={async (e) => {
                     const val = e.target.checked;
                     setEnableAI(val);
                     handleRecalculate(transactions, undefined, val);
-                  }} 
+                  }}
                   style={{ width: '16px', height: '16px', cursor: 'pointer' }}
                 />
                 AI Insights
@@ -400,10 +421,10 @@ function App() {
             {!loading && (
               <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.5rem' }}>
                 <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', color: 'var(--text-secondary)', fontWeight: 500 }}>
-                  <input 
-                    type="checkbox" 
-                    checked={enableAI} 
-                    onChange={(e) => setEnableAI(e.target.checked)} 
+                  <input
+                    type="checkbox"
+                    checked={enableAI}
+                    onChange={(e) => setEnableAI(e.target.checked)}
                     style={{ width: '18px', height: '18px', cursor: 'pointer' }}
                   />
                   Enable AI Insights (Gemini)
@@ -430,7 +451,17 @@ function App() {
               <>
                 {summaryData && <SummaryCards data={summaryData} transactionsCount={transactions.length} />}
 
-                <CategoryExpensesChart categoryData={categoryData} />
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(380px, 1fr))', gap: '1.5rem' }}>
+                  <CategoryExpensesChart
+                    categoryData={categoryData}
+                    transactions={transactions}
+                  />
+                  <BudgetTrackerCard
+                    categoryData={categoryData}
+                    budgets={budgets}
+                    onUpdateBudget={handleUpdateBudget}
+                  />
+                </div>
 
                 <div className="main-grid" style={{ opacity: recalculating ? 0.6 : 1, transition: 'opacity 0.2s ease-in-out' }}>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
