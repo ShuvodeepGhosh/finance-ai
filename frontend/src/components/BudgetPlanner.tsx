@@ -8,8 +8,6 @@ import {
   Pencil,
   Check,
   X,
-  Plus,
-  Minus,
   PiggyBank,
   RotateCcw
 } from 'lucide-react';
@@ -31,7 +29,6 @@ const CATEGORY_COLORS = [
 const formatINR = (amount: number) =>
   `₹${new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(Math.round(amount))}`;
 
-// Default weight heuristics for auto-allocating a salaried person's budget
 const CATEGORY_WEIGHTS: Record<string, number> = {
   rent: 30,
   housing: 30,
@@ -76,7 +73,6 @@ export function autoCalculateBudgetsFromSalary(
     return result;
   }
 
-  // Combine actual spending ratio (60%) + heuristic category weight (40%) for realistic initial limits
   const totalSpent = categoryData
     .filter((c) => c.name.toLowerCase() !== 'savings')
     .reduce((sum, c) => sum + Math.max(0, c.value), 0);
@@ -147,7 +143,6 @@ export function BudgetPlanner({
   const [editValue, setEditValue] = useState('');
   const [toast, setToast] = useState<string | null>(null);
 
-  // Rebalance modal state
   const [rebalance, setRebalance] = useState<RebalanceRequest | null>(null);
   const [deductions, setDeductions] = useState<Record<string, number>>({});
 
@@ -156,7 +151,6 @@ export function BudgetPlanner({
     setTimeout(() => setToast(null), 3500);
   };
 
-  // Build unified category list (spent categories + any budgeted categories like Savings)
   const rows = useMemo(() => {
     const spentMap = new Map<string, number>();
     categoryData.forEach((c) => spentMap.set(c.name, c.value));
@@ -213,7 +207,7 @@ export function BudgetPlanner({
     setEditingSalary(false);
     showToast(
       shouldAuto
-        ? `Salary set to ${formatINR(val)} & budgets auto-allocated`
+        ? `Salary set to ${formatINR(val)} & budgets calculated`
         : `In-hand salary updated to ${formatINR(val)}`
     );
   };
@@ -222,10 +216,9 @@ export function BudgetPlanner({
     if (inHandSalary <= 0) return;
     const next = autoCalculateBudgetsFromSalary(inHandSalary, categoryData, 20);
     onReplaceBudgets(next);
-    showToast(`Budget auto-calculated across categories from ${formatINR(inHandSalary)} salary`);
+    showToast(`Auto-split ${formatINR(inHandSalary)} across categories`);
   };
 
-  // Triggered whenever user tries to change a category's budget
   const requestBudgetChange = (category: string, proposedRaw: number) => {
     const proposed = Math.max(0, Math.round(proposedRaw));
     const current = budgets[category] || 0;
@@ -234,24 +227,20 @@ export function BudgetPlanner({
       return;
     }
 
-    // Decreasing budget -> immediately frees funds back into Unallocated (Ready to Assign)
     if (proposed < current) {
       const freed = current - proposed;
       onReplaceBudgets({ ...budgets, [category]: proposed });
       setEditingCategory(null);
-      showToast(`${formatINR(freed)} freed from ${category} → Ready to Assign`);
+      showToast(`${formatINR(freed)} freed from ${category}`);
       return;
     }
 
-    // Increasing budget -> check if it fits in Unallocated or needs deduction from other categories
     const increaseAmount = proposed - current;
     if (inHandSalary > 0 && proposed > inHandSalary) {
-      showToast(`A single category cannot exceed your ${formatINR(inHandSalary)} in-hand salary`);
+      showToast(`Cannot exceed your ${formatINR(inHandSalary)} salary`);
       return;
     }
 
-    // Always open the Rebalance modal when increasing so user explicitly chooses where funds come from
-    // (Pre-fill from Unallocated if available, otherwise let them pick categories to deduct from)
     const initialDeductions: Record<string, number> = {};
     if (unallocated > 0) {
       initialDeductions['__UNALLOCATED__'] = Math.min(unallocated, increaseAmount);
@@ -289,35 +278,22 @@ export function BudgetPlanner({
     const updated: Record<string, number> = { ...budgets };
     updated[rebalance.targetCategory] = rebalance.proposedBudget;
 
-    const deductedSources: string[] = [];
     Object.entries(deductions).forEach(([key, amt]) => {
       if (amt > 0 && key !== '__UNALLOCATED__') {
         updated[key] = Math.max(0, (updated[key] || 0) - amt);
-        deductedSources.push(`${key} (-${formatINR(amt)})`);
-      } else if (amt > 0 && key === '__UNALLOCATED__') {
-        deductedSources.push(`Unallocated (-${formatINR(amt)})`);
       }
     });
 
     onReplaceBudgets(updated);
     setRebalance(null);
     setDeductions({});
-    showToast(
-      `${rebalance.targetCategory} increased by +${formatINR(rebalance.increaseAmount)} via ${deductedSources.join(', ')}`
-    );
+    showToast(`Rebalanced +${formatINR(rebalance.increaseAmount)} into ${rebalance.targetCategory}`);
   };
 
-  // Setup state when in-hand salary isn't configured yet
+  // First-time setup: enter monthly in-hand salary
   if (inHandSalary <= 0) {
     return (
-      <div
-        className="glass-panel"
-        style={{
-          padding: '2rem',
-          background: 'linear-gradient(135deg, #ffffff 0%, #f8faff 100%)',
-          border: '1px solid rgba(59, 130, 246, 0.25)'
-        }}
-      >
+      <div className="glass-panel" style={{ padding: '1.75rem 2rem' }}>
         <div
           style={{
             display: 'flex',
@@ -327,54 +303,23 @@ export function BudgetPlanner({
             gap: '1.5rem'
           }}
         >
-          <div style={{ maxWidth: '560px' }}>
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-                padding: '0.3rem 0.75rem',
-                borderRadius: '999px',
-                background: 'rgba(59, 130, 246, 0.1)',
-                color: 'var(--accent-color)',
-                fontSize: '0.75rem',
-                fontWeight: 600,
-                marginBottom: '0.75rem'
-              }}
-            >
-              <Wallet size={14} />
-              Zero-Based Salary Budget
+          <div style={{ maxWidth: '500px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--accent-color)', fontSize: '0.8rem', fontWeight: 600, marginBottom: '0.35rem' }}>
+              <Wallet size={15} />
+              Monthly Budget
             </div>
-            <h3 style={{ fontSize: '1.3rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.4rem' }}>
-              Set your Monthly In-Hand Salary
+            <h3 style={{ fontSize: '1.15rem', fontWeight: 600, color: 'var(--text-primary)', margin: 0 }}>
+              Enter your Monthly In-Hand Salary
             </h3>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.5 }}>
-              Every rupee gets a job. Enter your monthly take-home salary to automatically calculate realistic category limits—and keep your total budget strictly capped when you rebalance.
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', marginTop: '0.3rem' }}>
+              Your category limits will be calculated from your salary and stay locked when you rebalance.
             </p>
           </div>
 
-          <form
-            onSubmit={handleSaveSalary}
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '0.75rem',
-              minWidth: '300px',
-              flex: '0 1 360px'
-            }}
-          >
+          <form onSubmit={handleSaveSalary} style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', minWidth: '280px' }}>
             <div style={{ display: 'flex', gap: '0.5rem' }}>
               <div style={{ position: 'relative', flex: 1 }}>
-                <span
-                  style={{
-                    position: 'absolute',
-                    left: '0.85rem',
-                    top: '50%',
-                    transform: 'translateY(-50%)',
-                    color: 'var(--text-secondary)',
-                    fontWeight: 600
-                  }}
-                >
+                <span style={{ position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-secondary)', fontWeight: 600 }}>
                   ₹
                 </span>
                 <input
@@ -386,13 +331,11 @@ export function BudgetPlanner({
                   placeholder="e.g. 85000"
                   style={{
                     width: '100%',
-                    padding: '0.75rem 0.75rem 0.75rem 1.85rem',
+                    padding: '0.6rem 0.75rem 0.6rem 1.7rem',
                     borderRadius: '8px',
                     border: '1px solid var(--border-color)',
-                    fontSize: '1rem',
+                    fontSize: '0.95rem',
                     fontWeight: 600,
-                    color: 'var(--text-primary)',
-                    background: '#ffffff',
                     outline: 'none'
                   }}
                 />
@@ -401,13 +344,10 @@ export function BudgetPlanner({
                 type="submit"
                 className="btn"
                 disabled={!salaryInput || parseFloat(salaryInput) <= 0}
-                style={{
-                  whiteSpace: 'nowrap',
-                  opacity: !salaryInput || parseFloat(salaryInput) <= 0 ? 0.5 : 1
-                }}
+                style={{ padding: '0.6rem 1rem', fontSize: '0.85rem' }}
               >
-                <Sparkles size={16} />
-                Build Budget
+                <Sparkles size={15} />
+                Set Budget
               </button>
             </div>
 
@@ -421,17 +361,15 @@ export function BudgetPlanner({
                 }}
                 style={{
                   background: 'transparent',
-                  border: '1px dashed var(--accent-color)',
+                  border: 'none',
                   color: 'var(--accent-color)',
-                  padding: '0.5rem 0.75rem',
-                  borderRadius: '8px',
-                  fontSize: '0.82rem',
-                  fontWeight: 500,
+                  fontSize: '0.8rem',
                   cursor: 'pointer',
-                  textAlign: 'center'
+                  textAlign: 'left',
+                  padding: 0
                 }}
               >
-                Use detected statement income: <strong>{formatINR(detectedIncome)}</strong>
+                Or use detected income: <strong>{formatINR(detectedIncome)}</strong>
               </button>
             )}
           </form>
@@ -441,108 +379,53 @@ export function BudgetPlanner({
   }
 
   return (
-    <div className="glass-panel" style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-      {/* Top Header */}
+    <div className="glass-panel" style={{ padding: '1.5rem 1.75rem' }}>
+      {/* Clean Single-Row Header */}
       <div
         style={{
           display: 'flex',
           flexWrap: 'wrap',
+          alignItems: 'center',
           justifyContent: 'space-between',
-          alignItems: 'flex-start',
-          gap: '1rem'
+          gap: '1rem',
+          marginBottom: '1rem'
         }}
       >
-        <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
-              Salary Budget Planner
-            </h3>
-            <span
-              style={{
-                fontSize: '0.72rem',
-                fontWeight: 600,
-                padding: '0.2rem 0.55rem',
-                borderRadius: '999px',
-                background: 'rgba(59, 130, 246, 0.1)',
-                color: 'var(--accent-color)'
-              }}
-            >
-              Zero-Based
-            </span>
-          </div>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', marginTop: '0.25rem' }}>
-            Fixed to your monthly in-hand salary. Increasing any category rebalances from another so you never exceed your income.
-          </p>
-        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flexWrap: 'wrap' }}>
+          <h3 style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--text-primary)', margin: 0 }}>
+            Monthly Budget
+          </h3>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
-          <button
-            type="button"
-            onClick={handleAutoAllocate}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.4rem',
-              padding: '0.5rem 0.85rem',
-              borderRadius: '8px',
-              border: '1px solid var(--border-color)',
-              background: 'var(--bg-primary)',
-              color: 'var(--text-primary)',
-              fontSize: '0.82rem',
-              fontWeight: 500,
-              cursor: 'pointer'
-            }}
-            title="Recalculate smart category limits based on your in-hand salary (20% savings + weighted expenses)"
-          >
-            <RotateCcw size={14} />
-            Auto-Split Salary
-          </button>
-        </div>
-      </div>
-
-      {/* Toast Notification */}
-      {toast && (
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.5rem',
-            padding: '0.65rem 1rem',
-            borderRadius: '8px',
-            background: 'rgba(16, 185, 129, 0.1)',
-            border: '1px solid rgba(16, 185, 129, 0.3)',
-            color: '#047857',
-            fontSize: '0.85rem',
-            fontWeight: 500
-          }}
-        >
-          <CheckCircle2 size={16} />
-          <span>{toast}</span>
-        </div>
-      )}
-
-      {/* 4 Summary Metrics Strip (Monarch Money style) */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-          gap: '1rem'
-        }}
-      >
-        {/* In-Hand Salary */}
-        <div
-          style={{
-            padding: '1rem 1.15rem',
-            borderRadius: '10px',
-            background: 'var(--bg-primary)',
-            border: '1px solid var(--border-color)'
-          }}
-        >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
-            <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-              In-Hand Salary
-            </span>
-            {!editingSalary && (
+          {/* Inline In-Hand Salary */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
+            <span>Salary:</span>
+            {editingSalary ? (
+              <form onSubmit={handleSaveSalary} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+                <input
+                  type="number"
+                  min="1000"
+                  step="500"
+                  value={salaryInput}
+                  onChange={(e) => setSalaryInput(e.target.value)}
+                  autoFocus
+                  style={{
+                    width: '96px',
+                    padding: '0.2rem 0.45rem',
+                    borderRadius: '6px',
+                    border: '1px solid var(--accent-color)',
+                    fontSize: '0.85rem',
+                    fontWeight: 600,
+                    outline: 'none'
+                  }}
+                />
+                <button type="submit" style={{ background: 'var(--success-color)', color: '#fff', border: 'none', borderRadius: '5px', padding: '0.22rem', cursor: 'pointer', display: 'flex' }}>
+                  <Check size={13} />
+                </button>
+                <button type="button" onClick={() => setEditingSalary(false)} style={{ background: 'var(--text-secondary)', color: '#fff', border: 'none', borderRadius: '5px', padding: '0.22rem', cursor: 'pointer', display: 'flex' }}>
+                  <X size={13} />
+                </button>
+              </form>
+            ) : (
               <button
                 type="button"
                 onClick={() => {
@@ -550,287 +433,187 @@ export function BudgetPlanner({
                   setEditingSalary(true);
                 }}
                 style={{
-                  background: 'transparent',
-                  border: 'none',
-                  color: 'var(--accent-color)',
-                  cursor: 'pointer',
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '0.2rem',
-                  fontSize: '0.75rem',
-                  fontWeight: 600
+                  gap: '0.3rem',
+                  background: 'var(--bg-secondary)',
+                  border: 'none',
+                  borderRadius: '6px',
+                  padding: '0.25rem 0.55rem',
+                  color: 'var(--text-primary)',
+                  fontWeight: 600,
+                  fontSize: '0.85rem',
+                  cursor: 'pointer'
                 }}
+                title="Edit monthly in-hand salary"
               >
-                <Pencil size={12} />
-                Edit
+                {formatINR(inHandSalary)}
+                <Pencil size={11} color="var(--text-secondary)" />
               </button>
             )}
           </div>
-          {editingSalary ? (
-            <form onSubmit={handleSaveSalary} style={{ display: 'flex', gap: '0.35rem', alignItems: 'center' }}>
-              <input
-                type="number"
-                min="1000"
-                step="500"
-                value={salaryInput}
-                onChange={(e) => setSalaryInput(e.target.value)}
-                autoFocus
-                style={{
-                  width: '100%',
-                  padding: '0.35rem 0.5rem',
-                  borderRadius: '6px',
-                  border: '1px solid var(--accent-color)',
-                  fontSize: '0.95rem',
-                  fontWeight: 700,
-                  outline: 'none'
-                }}
-              />
-              <button
-                type="submit"
-                style={{ background: 'var(--success-color)', color: '#fff', border: 'none', borderRadius: '6px', padding: '0.35rem', cursor: 'pointer', display: 'flex' }}
-              >
-                <Check size={15} />
-              </button>
-              <button
-                type="button"
-                onClick={() => setEditingSalary(false)}
-                style={{ background: 'var(--text-secondary)', color: '#fff', border: 'none', borderRadius: '6px', padding: '0.35rem', cursor: 'pointer', display: 'flex' }}
-              >
-                <X size={15} />
-              </button>
-            </form>
-          ) : (
-            <div style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-              {formatINR(inHandSalary)}
-            </div>
-          )}
         </div>
 
-        {/* Allocated */}
-        <div
-          style={{
-            padding: '1rem 1.15rem',
-            borderRadius: '10px',
-            background: 'var(--bg-primary)',
-            border: '1px solid var(--border-color)'
-          }}
-        >
-          <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '0.35rem' }}>
-            Budgeted
-          </div>
-          <div style={{ fontSize: '1.35rem', fontWeight: 700, color: overAllocated > 0 ? 'var(--danger-color)' : 'var(--accent-color)' }}>
-            {formatINR(totalAllocated)}
-          </div>
-          <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '0.15rem' }}>
-            {inHandSalary > 0 ? Math.round((totalAllocated / inHandSalary) * 100) : 0}% of salary
-          </div>
-        </div>
-
-        {/* Ready to Assign / Unallocated */}
-        <div
-          style={{
-            padding: '1rem 1.15rem',
-            borderRadius: '10px',
-            background: overAllocated > 0
-              ? 'rgba(239, 68, 68, 0.08)'
-              : unallocated === 0
-              ? 'rgba(16, 185, 129, 0.08)'
-              : 'rgba(59, 130, 246, 0.06)',
-            border: `1px solid ${
-              overAllocated > 0
-                ? 'rgba(239, 68, 68, 0.3)'
-                : unallocated === 0
-                ? 'rgba(16, 185, 129, 0.3)'
-                : 'rgba(59, 130, 246, 0.25)'
-            }`
-          }}
-        >
-          <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '0.35rem' }}>
-            {overAllocated > 0 ? 'Over-Allocated' : 'Ready to Assign'}
-          </div>
-          <div
+        {/* Right: Minimal Status + Auto-Split */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+          <span
             style={{
-              fontSize: '1.35rem',
-              fontWeight: 700,
+              fontSize: '0.82rem',
+              fontWeight: 600,
               color: overAllocated > 0 ? 'var(--danger-color)' : unallocated === 0 ? '#059669' : 'var(--accent-color)'
             }}
           >
-            {overAllocated > 0 ? `-${formatINR(overAllocated)}` : formatINR(unallocated)}
-          </div>
-          <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '0.15rem' }}>
             {overAllocated > 0
-              ? 'Reduce a category or click Auto-Split'
+              ? `${formatINR(overAllocated)} over salary`
               : unallocated === 0
-              ? '100% of salary assigned'
-              : 'Available to assign'}
-          </div>
-        </div>
+              ? '100% Assigned'
+              : `${formatINR(unallocated)} unassigned`}
+          </span>
 
-        {/* Total Spent vs Salary */}
-        <div
-          style={{
-            padding: '1rem 1.15rem',
-            borderRadius: '10px',
-            background: 'var(--bg-primary)',
-            border: '1px solid var(--border-color)'
-          }}
-        >
-          <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '0.35rem' }}>
-            Spent So Far
-          </div>
-          <div
+          <button
+            type="button"
+            onClick={handleAutoAllocate}
             style={{
-              fontSize: '1.35rem',
-              fontWeight: 700,
-              color: totalSpent > inHandSalary ? 'var(--danger-color)' : 'var(--text-primary)'
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.35rem',
+              padding: '0.35rem 0.7rem',
+              borderRadius: '6px',
+              border: '1px solid var(--border-color)',
+              background: '#ffffff',
+              color: 'var(--text-secondary)',
+              fontSize: '0.78rem',
+              fontWeight: 500,
+              cursor: 'pointer'
             }}
+            title="Recalculate budgets from salary (20% savings + weighted expenses)"
           >
-            {formatINR(totalSpent)}
-          </div>
-          <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '0.15rem' }}>
-            {inHandSalary > 0
-              ? `${Math.max(0, inHandSalary - totalSpent) > 0 ? `${formatINR(inHandSalary - totalSpent)} left of salary` : `Exceeded salary by ${formatINR(totalSpent - inHandSalary)}`}`
-              : ''}
-          </div>
+            <RotateCcw size={12} />
+            Auto-Split
+          </button>
         </div>
       </div>
 
-      {/* Segmented Salary Allocation Bar */}
-      <div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem', color: 'var(--text-secondary)', marginBottom: '0.45rem' }}>
-          <span style={{ fontWeight: 600 }}>Salary Allocation Breakdown</span>
-          <span>{formatINR(totalAllocated)} / {formatINR(inHandSalary)}</span>
-        </div>
+      {/* Slim Segmented Allocation Bar */}
+      <div
+        style={{
+          height: '6px',
+          width: '100%',
+          background: 'var(--bg-secondary)',
+          borderRadius: '999px',
+          overflow: 'hidden',
+          display: 'flex',
+          gap: '2px',
+          marginBottom: '1.25rem'
+        }}
+      >
+        {rows
+          .filter((r) => r.budget > 0)
+          .map((r) => {
+            const denom = Math.max(inHandSalary, totalAllocated, 1);
+            return (
+              <div
+                key={r.name}
+                title={`${r.name}: ${formatINR(r.budget)} (${Math.round((r.budget / inHandSalary) * 100)}%)`}
+                style={{
+                  width: `${(r.budget / denom) * 100}%`,
+                  background: r.color,
+                  height: '100%',
+                  transition: 'width 0.3s ease'
+                }}
+              />
+            );
+          })}
+      </div>
+
+      {/* Subtle Toast */}
+      {toast && (
         <div
           style={{
-            height: '12px',
-            width: '100%',
-            background: 'var(--bg-secondary)',
-            borderRadius: '999px',
-            overflow: 'hidden',
-            display: 'flex',
-            gap: '2px'
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.45rem',
+            padding: '0.45rem 0.85rem',
+            borderRadius: '6px',
+            background: 'rgba(16, 185, 129, 0.1)',
+            color: '#047857',
+            fontSize: '0.8rem',
+            fontWeight: 500,
+            marginBottom: '1rem'
           }}
         >
-          {rows
-            .filter((r) => r.budget > 0)
-            .map((r) => {
-              const denom = Math.max(inHandSalary, totalAllocated, 1);
-              const widthPct = (r.budget / denom) * 100;
-              return (
-                <div
-                  key={r.name}
-                  title={`${r.name}: ${formatINR(r.budget)} (${Math.round((r.budget / inHandSalary) * 100)}%)`}
-                  style={{
-                    width: `${widthPct}%`,
-                    background: r.color,
-                    height: '100%',
-                    transition: 'width 0.3s ease'
-                  }}
-                />
-              );
-            })}
+          <CheckCircle2 size={14} />
+          <span>{toast}</span>
         </div>
-      </div>
+      )}
 
-      {/* Category Rows (YNAB / Monarch Money Progress-Bar List) */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-        {rows.map((row) => {
-          const isEditing = editingCategory === row.name;
-          const isOver = !row.isSavings && row.budget > 0 && row.spent > row.budget;
-          const isNear = !row.isSavings && row.budget > 0 && row.pct >= 80 && !isOver;
-          const barColor = row.isSavings
-            ? '#10b981'
-            : isOver
-            ? '#ef4444'
-            : isNear
-            ? '#f59e0b'
-            : '#3b82f6';
-          const clampedBarWidth = Math.min(100, Math.max(0, row.pct));
-          const salarySharePct =
-            inHandSalary > 0 ? Math.round((row.budget / inHandSalary) * 100) : 0;
+      {/* Clean Minimalist Budget Table */}
+      <div style={{ overflowX: 'auto' }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.88rem' }}>
+          <thead>
+            <tr style={{ borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              <th style={{ padding: '0.5rem 0.5rem 0.65rem 0', textAlign: 'left', fontWeight: 600, width: '24%' }}>Category</th>
+              <th style={{ padding: '0.5rem 1rem 0.65rem 0.5rem', textAlign: 'left', fontWeight: 600, width: '38%' }}>Progress</th>
+              <th style={{ padding: '0.5rem 0.75rem 0.65rem 0.5rem', textAlign: 'right', fontWeight: 600, width: '19%' }}>Budget</th>
+              <th style={{ padding: '0.5rem 0 0.65rem 0.5rem', textAlign: 'right', fontWeight: 600, width: '19%' }}>Remaining</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => {
+              const isEditing = editingCategory === row.name;
+              const isOver = !row.isSavings && row.budget > 0 && row.spent > row.budget;
+              const isNear = !row.isSavings && row.budget > 0 && row.pct >= 80 && !isOver;
+              const barColor = row.isSavings
+                ? '#10b981'
+                : isOver
+                ? '#ef4444'
+                : isNear
+                ? '#f59e0b'
+                : '#3b82f6';
+              const clampedWidth = Math.min(100, Math.max(0, row.pct));
 
-          return (
-            <div
-              key={row.name}
-              style={{
-                padding: '0.9rem 1.1rem',
-                borderRadius: '10px',
-                border: `1px solid ${isOver ? 'rgba(239, 68, 68, 0.3)' : 'var(--border-color)'}`,
-                background: isOver ? 'rgba(239, 68, 68, 0.025)' : '#ffffff',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '0.55rem'
-              }}
-            >
-              {/* Row Top Line */}
-              <div
-                style={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '0.75rem'
-                }}
-              >
-                {/* Category Name + Share Badge */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', minWidth: '160px' }}>
-                  {row.isSavings ? (
-                    <PiggyBank size={16} color="#10b981" />
-                  ) : (
-                    <span
-                      style={{
-                        width: '10px',
-                        height: '10px',
-                        borderRadius: '50%',
-                        background: row.color,
-                        flexShrink: 0
-                      }}
-                    />
-                  )}
-                  <span style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: '0.95rem' }}>
-                    {row.name}
-                  </span>
-                  <span
-                    style={{
-                      fontSize: '0.72rem',
-                      color: 'var(--text-secondary)',
-                      background: 'var(--bg-secondary)',
-                      padding: '0.1rem 0.45rem',
-                      borderRadius: '999px',
-                      fontWeight: 500
-                    }}
-                  >
-                    {salarySharePct}%
-                  </span>
-                </div>
-
-                {/* Right Controls: Spent | Budget (Editable + Nudge) | Remaining */}
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '1.25rem',
-                    flexWrap: 'wrap',
-                    marginLeft: 'auto'
-                  }}
-                >
-                  {!row.isSavings && (
-                    <div style={{ textAlign: 'right', minWidth: '80px' }}>
-                      <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', textTransform: 'uppercase' }}>
-                        Spent
-                      </div>
-                      <div style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: '0.9rem' }}>
-                        {formatINR(row.spent)}
-                      </div>
+              return (
+                <tr key={row.name} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                  {/* Category */}
+                  <td style={{ padding: '0.85rem 0.5rem 0.85rem 0', whiteSpace: 'nowrap' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
+                      {row.isSavings ? (
+                        <PiggyBank size={15} color="#10b981" />
+                      ) : (
+                        <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: row.color, flexShrink: 0 }} />
+                      )}
+                      <span style={{ fontWeight: 500, color: 'var(--text-primary)' }}>{row.name}</span>
                     </div>
-                  )}
+                  </td>
 
-                  {/* Budget Editor */}
-                  <div style={{ textAlign: 'right', minWidth: '150px' }}>
-                    <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', textTransform: 'uppercase', marginBottom: '0.1rem' }}>
-                      {row.isSavings ? 'Target Saved' : 'Budget'}
-                    </div>
+                  {/* Progress Bar + Spent */}
+                  <td style={{ padding: '0.85rem 1rem 0.85rem 0.5rem', minWidth: '180px' }}>
+                    {row.isSavings ? (
+                      <span style={{ fontSize: '0.8rem', color: '#059669' }}>
+                        {inHandSalary > 0 ? `${Math.round((row.budget / inHandSalary) * 100)}% of salary saved` : 'Savings goal'}
+                      </span>
+                    ) : (
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                        <div style={{ flex: 1, height: '6px', background: '#edf2f7', borderRadius: '999px', overflow: 'hidden' }}>
+                          <div
+                            style={{
+                              width: `${clampedWidth}%`,
+                              height: '100%',
+                              background: barColor,
+                              borderRadius: '999px',
+                              transition: 'width 0.3s ease'
+                            }}
+                          />
+                        </div>
+                        <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', minWidth: '70px', textAlign: 'right', whiteSpace: 'nowrap' }}>
+                          {formatINR(row.spent)}
+                        </span>
+                      </div>
+                    )}
+                  </td>
+
+                  {/* Budget (click to edit) */}
+                  <td style={{ padding: '0.85rem 0.75rem 0.85rem 0.5rem', textAlign: 'right', whiteSpace: 'nowrap' }}>
                     {isEditing ? (
                       <form
                         onSubmit={(e) => {
@@ -838,7 +621,7 @@ export function BudgetPlanner({
                           const val = parseFloat(editValue);
                           requestBudgetChange(row.name, isNaN(val) ? 0 : val);
                         }}
-                        style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '0.25rem' }}
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}
                       >
                         <input
                           type="number"
@@ -847,8 +630,11 @@ export function BudgetPlanner({
                           value={editValue}
                           onChange={(e) => setEditValue(e.target.value)}
                           autoFocus
+                          onKeyDown={(e) => {
+                            if (e.key === 'Escape') setEditingCategory(null);
+                          }}
                           style={{
-                            width: '86px',
+                            width: '82px',
                             padding: '0.2rem 0.4rem',
                             borderRadius: '6px',
                             border: '1px solid var(--accent-color)',
@@ -858,167 +644,85 @@ export function BudgetPlanner({
                             outline: 'none'
                           }}
                         />
-                        <button
-                          type="submit"
-                          style={{ background: 'var(--success-color)', color: '#fff', border: 'none', borderRadius: '5px', padding: '0.25rem', cursor: 'pointer', display: 'flex' }}
-                          title="Save"
-                        >
-                          <Check size={14} />
+                        <button type="submit" style={{ background: 'var(--success-color)', color: '#fff', border: 'none', borderRadius: '5px', padding: '0.22rem', cursor: 'pointer', display: 'flex' }}>
+                          <Check size={13} />
                         </button>
-                        <button
-                          type="button"
-                          onClick={() => setEditingCategory(null)}
-                          style={{ background: 'var(--text-secondary)', color: '#fff', border: 'none', borderRadius: '5px', padding: '0.25rem', cursor: 'pointer', display: 'flex' }}
-                          title="Cancel"
-                        >
-                          <X size={14} />
+                        <button type="button" onClick={() => setEditingCategory(null)} style={{ background: 'var(--text-secondary)', color: '#fff', border: 'none', borderRadius: '5px', padding: '0.22rem', cursor: 'pointer', display: 'flex' }}>
+                          <X size={13} />
                         </button>
                       </form>
                     ) : (
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '0.35rem' }}>
-                        <button
-                          type="button"
-                          onClick={() => requestBudgetChange(row.name, Math.max(0, row.budget - 500))}
-                          disabled={row.budget <= 0}
-                          title="Decrease by ₹500"
-                          style={{
-                            width: '22px',
-                            height: '22px',
-                            borderRadius: '6px',
-                            border: '1px solid var(--border-color)',
-                            background: 'var(--bg-primary)',
-                            color: 'var(--text-secondary)',
-                            cursor: row.budget > 0 ? 'pointer' : 'not-allowed',
-                            opacity: row.budget > 0 ? 1 : 0.4,
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center'
-                          }}
-                        >
-                          <Minus size={12} />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setEditingCategory(row.name);
-                            setEditValue(row.budget.toString());
-                          }}
-                          title="Click to edit exact budget"
-                          style={{
-                            background: 'transparent',
-                            border: 'none',
-                            padding: '0.1rem 0.25rem',
-                            cursor: 'pointer',
-                            fontWeight: 700,
-                            fontSize: '0.92rem',
-                            color: 'var(--text-primary)',
-                            borderBottom: '1px dashed var(--border-color)'
-                          }}
-                        >
-                          {formatINR(row.budget)}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => requestBudgetChange(row.name, row.budget + 500)}
-                          title="Increase by ₹500 (will rebalance)"
-                          style={{
-                            width: '22px',
-                            height: '22px',
-                            borderRadius: '6px',
-                            border: '1px solid var(--border-color)',
-                            background: 'var(--bg-primary)',
-                            color: 'var(--accent-color)',
-                            cursor: 'pointer',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center'
-                          }}
-                        >
-                          <Plus size={12} />
-                        </button>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Remaining / Status Pill */}
-                  <div style={{ textAlign: 'right', minWidth: '105px' }}>
-                    {row.isSavings ? (
-                      <span
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingCategory(row.name);
+                          setEditValue(row.budget.toString());
+                        }}
+                        title="Click to edit budget"
                         style={{
-                          display: 'inline-block',
-                          padding: '0.25rem 0.6rem',
-                          borderRadius: '999px',
-                          fontSize: '0.76rem',
+                          background: 'transparent',
+                          border: 'none',
+                          borderBottom: '1px dashed #cbd5e1',
+                          padding: '0.1rem 0.15rem',
                           fontWeight: 600,
-                          background: 'rgba(16, 185, 129, 0.12)',
-                          color: '#047857'
+                          fontSize: '0.88rem',
+                          color: 'var(--text-primary)',
+                          cursor: 'pointer'
                         }}
                       >
-                        Savings Goal
-                      </span>
-                    ) : (
-                      <span
-                        style={{
-                          display: 'inline-block',
-                          padding: '0.25rem 0.6rem',
-                          borderRadius: '999px',
-                          fontSize: '0.76rem',
-                          fontWeight: 600,
-                          background: isOver
-                            ? 'rgba(239, 68, 68, 0.12)'
-                            : isNear
-                            ? 'rgba(245, 158, 11, 0.15)'
-                            : 'rgba(16, 185, 129, 0.12)',
-                          color: isOver ? '#b91c1c' : isNear ? '#b45309' : '#047857'
-                        }}
-                      >
-                        {isOver
-                          ? `${formatINR(Math.abs(row.remaining))} over`
-                          : `${formatINR(row.remaining)} left`}
-                      </span>
+                        {formatINR(row.budget)}
+                      </button>
                     )}
-                  </div>
-                </div>
-              </div>
+                  </td>
 
-              {/* Progress Bar */}
-              {!row.isSavings && (
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                  <div
+                  {/* Remaining */}
+                  <td
                     style={{
-                      flex: 1,
-                      height: '8px',
-                      background: 'var(--bg-secondary)',
-                      borderRadius: '999px',
-                      overflow: 'hidden'
-                    }}
-                  >
-                    <div
-                      style={{
-                        width: `${clampedBarWidth}%`,
-                        height: '100%',
-                        background: barColor,
-                        borderRadius: '999px',
-                        transition: 'width 0.3s ease'
-                      }}
-                    />
-                  </div>
-                  <span
-                    style={{
-                      fontSize: '0.74rem',
+                      padding: '0.85rem 0 0.85rem 0.5rem',
+                      textAlign: 'right',
+                      whiteSpace: 'nowrap',
                       fontWeight: 600,
-                      color: isOver ? 'var(--danger-color)' : 'var(--text-secondary)',
-                      minWidth: '38px',
-                      textAlign: 'right'
+                      fontSize: '0.85rem',
+                      color: row.isSavings
+                        ? '#059669'
+                        : isOver
+                        ? 'var(--danger-color)'
+                        : isNear
+                        ? '#d97706'
+                        : '#059669'
                     }}
                   >
-                    {row.budget > 0 ? `${Math.round(row.pct)}%` : '—'}
-                  </span>
-                </div>
-              )}
-            </div>
-          );
-        })}
+                    {row.isSavings
+                      ? formatINR(row.budget)
+                      : isOver
+                      ? `-${formatINR(Math.abs(row.remaining))}`
+                      : formatINR(row.remaining)}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+          <tfoot>
+            <tr style={{ borderTop: '2px solid var(--border-color)', fontWeight: 600, fontSize: '0.86rem' }}>
+              <td style={{ padding: '0.85rem 0.5rem 0.25rem 0', color: 'var(--text-primary)' }}>Total</td>
+              <td style={{ padding: '0.85rem 1rem 0.25rem 0.5rem', textAlign: 'right', color: 'var(--text-secondary)' }}>
+                Spent: <strong style={{ color: 'var(--text-primary)' }}>{formatINR(totalSpent)}</strong>
+              </td>
+              <td style={{ padding: '0.85rem 0.75rem 0.25rem 0.5rem', textAlign: 'right', color: 'var(--text-primary)' }}>
+                {formatINR(totalAllocated)}
+              </td>
+              <td
+                style={{
+                  padding: '0.85rem 0 0.25rem 0.5rem',
+                  textAlign: 'right',
+                  color: inHandSalary - totalSpent < 0 ? 'var(--danger-color)' : '#059669'
+                }}
+              >
+                {formatINR(inHandSalary - totalSpent)}
+              </td>
+            </tr>
+          </tfoot>
+        </table>
       </div>
 
       {/* Zero-Based Rebalance Modal */}
@@ -1027,8 +731,8 @@ export function BudgetPlanner({
           style={{
             position: 'fixed',
             inset: 0,
-            background: 'rgba(15, 23, 42, 0.55)',
-            backdropFilter: 'blur(3px)',
+            background: 'rgba(15, 23, 42, 0.5)',
+            backdropFilter: 'blur(2px)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -1042,112 +746,67 @@ export function BudgetPlanner({
             onClick={(e) => e.stopPropagation()}
             style={{
               width: '100%',
-              maxWidth: '540px',
-              maxHeight: '85vh',
+              maxWidth: '480px',
+              maxHeight: '82vh',
               display: 'flex',
               flexDirection: 'column',
               overflow: 'hidden',
               background: '#ffffff'
             }}
           >
-            {/* Modal Header */}
-            <div
-              style={{
-                padding: '1.25rem 1.5rem',
-                borderBottom: '1px solid var(--border-color)',
-                display: 'flex',
-                alignItems: 'flex-start',
-                justifyContent: 'space-between',
-                gap: '1rem'
-              }}
-            >
+            <div style={{ padding: '1.25rem 1.5rem', borderBottom: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem' }}>
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--accent-color)', fontSize: '0.8rem', fontWeight: 600, marginBottom: '0.25rem' }}>
-                  <ArrowRightLeft size={15} />
-                  Rebalance Fixed Salary Budget
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'var(--accent-color)', fontSize: '0.78rem', fontWeight: 600, marginBottom: '0.2rem' }}>
+                  <ArrowRightLeft size={14} />
+                  Rebalance Budget
                 </div>
-                <h4 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
-                  Add {formatINR(rebalance.increaseAmount)} to {rebalance.targetCategory}
+                <h4 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
+                  Move {formatINR(rebalance.increaseAmount)} to {rebalance.targetCategory}
                 </h4>
-                <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>
-                  {formatINR(rebalance.currentBudget)} → <strong>{formatINR(rebalance.proposedBudget)}</strong>. Choose where to deduct{' '}
-                  <strong>{formatINR(rebalance.increaseAmount)}</strong> to stay within your {formatINR(inHandSalary)} salary.
+                <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '0.2rem' }}>
+                  Choose where to deduct {formatINR(rebalance.increaseAmount)} to stay within {formatINR(inHandSalary)}.
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => setRebalance(null)}
-                style={{ background: 'transparent', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer', padding: '0.25rem' }}
-              >
-                <X size={20} />
+              <button type="button" onClick={() => setRebalance(null)} style={{ background: 'transparent', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer' }}>
+                <X size={18} />
               </button>
             </div>
 
-            {/* Balance Status Bar */}
             <div
               style={{
-                padding: '0.75rem 1.5rem',
-                background: remainingToDeduct === 0 ? 'rgba(16, 185, 129, 0.1)' : 'rgba(245, 158, 11, 0.1)',
+                padding: '0.6rem 1.5rem',
+                background: remainingToDeduct === 0 ? 'rgba(16, 185, 129, 0.08)' : 'rgba(245, 158, 11, 0.08)',
                 borderBottom: '1px solid var(--border-color)',
                 display: 'flex',
                 justifyContent: 'space-between',
-                alignItems: 'center',
-                fontSize: '0.85rem',
+                fontSize: '0.82rem',
                 fontWeight: 600,
                 color: remainingToDeduct === 0 ? '#047857' : '#b45309'
               }}
             >
               <span>
                 {remainingToDeduct === 0
-                  ? 'Balanced! Ready to apply.'
+                  ? 'Balanced'
                   : remainingToDeduct > 0
-                  ? `Select ${formatINR(remainingToDeduct)} more to deduct`
-                  : `Deducted ${formatINR(Math.abs(remainingToDeduct))} too much`}
+                  ? `${formatINR(remainingToDeduct)} remaining to deduct`
+                  : `${formatINR(Math.abs(remainingToDeduct))} over-deducted`}
               </span>
-              <span>
-                {formatINR(totalDeducted)} / {formatINR(rebalance.increaseAmount)}
-              </span>
+              <span>{formatINR(totalDeducted)} / {formatINR(rebalance.increaseAmount)}</span>
             </div>
 
-            {/* Source Categories List */}
-            <div style={{ padding: '1rem 1.5rem', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
-              {/* Unallocated Salary Source (if any) */}
+            <div style={{ padding: '0.75rem 1.5rem', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
               {unallocated > 0 && (
-                <div
-                  style={{
-                    padding: '0.75rem 0.9rem',
-                    borderRadius: '8px',
-                    border: '1px solid rgba(59, 130, 246, 0.3)',
-                    background: 'rgba(59, 130, 246, 0.04)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '0.75rem'
-                  }}
-                >
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.6rem 0', borderBottom: '1px solid #f1f5f9' }}>
                   <div>
-                    <div style={{ fontWeight: 600, color: 'var(--accent-color)', fontSize: '0.9rem' }}>
-                      Ready to Assign (Unallocated)
-                    </div>
-                    <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary)' }}>
-                      Available: {formatINR(unallocated)}
-                    </div>
+                    <div style={{ fontWeight: 600, color: 'var(--accent-color)', fontSize: '0.88rem' }}>Unassigned Salary</div>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>Available: {formatINR(unallocated)}</div>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                     {remainingToDeduct > 0 && (deductions['__UNALLOCATED__'] || 0) < unallocated && (
                       <button
                         type="button"
                         onClick={() => quickDeductRemaining('__UNALLOCATED__', unallocated)}
-                        style={{
-                          padding: '0.25rem 0.55rem',
-                          borderRadius: '6px',
-                          border: '1px solid var(--accent-color)',
-                          background: '#ffffff',
-                          color: 'var(--accent-color)',
-                          fontSize: '0.75rem',
-                          fontWeight: 600,
-                          cursor: 'pointer'
-                        }}
+                        style={{ padding: '0.22rem 0.5rem', borderRadius: '5px', border: '1px solid var(--accent-color)', background: '#fff', color: 'var(--accent-color)', fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer' }}
                       >
                         Use {formatINR(Math.min(unallocated - (deductions['__UNALLOCATED__'] || 0), remainingToDeduct))}
                       </button>
@@ -1159,24 +818,13 @@ export function BudgetPlanner({
                       step="100"
                       value={deductions['__UNALLOCATED__'] || ''}
                       placeholder="0"
-                      onChange={(e) =>
-                        setDeductionForSource('__UNALLOCATED__', parseFloat(e.target.value), unallocated)
-                      }
-                      style={{
-                        width: '88px',
-                        padding: '0.35rem 0.5rem',
-                        borderRadius: '6px',
-                        border: '1px solid var(--border-color)',
-                        textAlign: 'right',
-                        fontWeight: 600,
-                        fontSize: '0.85rem'
-                      }}
+                      onChange={(e) => setDeductionForSource('__UNALLOCATED__', parseFloat(e.target.value), unallocated)}
+                      style={{ width: '82px', padding: '0.3rem 0.45rem', borderRadius: '6px', border: '1px solid var(--border-color)', textAlign: 'right', fontWeight: 600, fontSize: '0.84rem' }}
                     />
                   </div>
                 </div>
               )}
 
-              {/* Other Categories */}
               {rows
                 .filter((r) => r.name !== rebalance.targetCategory && r.budget > 0)
                 .map((r) => {
@@ -1186,54 +834,21 @@ export function BudgetPlanner({
                   const canAddMore = remainingToDeduct > 0 && deductedVal < r.budget;
 
                   return (
-                    <div
-                      key={r.name}
-                      style={{
-                        padding: '0.75rem 0.9rem',
-                        borderRadius: '8px',
-                        border: `1px solid ${deductedVal > 0 ? 'var(--accent-color)' : 'var(--border-color)'}`,
-                        background: deductedVal > 0 ? 'rgba(59, 130, 246, 0.03)' : '#ffffff',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        gap: '0.35rem'
-                      }}
-                    >
+                    <div key={r.name} style={{ padding: '0.6rem 0', borderBottom: '1px solid #f1f5f9' }}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem' }}>
                         <div>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-                            <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: r.color }} />
-                            <span style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: '0.9rem' }}>
-                              {r.name}
-                            </span>
-                          </div>
-                          <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', marginTop: '0.1rem' }}>
-                            Budget: {formatINR(r.budget)}
-                            {!r.isSavings && ` • Spent: ${formatINR(r.spent)}`}
-                            {deductedVal > 0 && (
-                              <strong style={{ color: 'var(--text-primary)' }}>
-                                {' '}
-                                → {formatINR(newBudgetAfter)}
-                              </strong>
-                            )}
+                          <div style={{ fontWeight: 500, color: 'var(--text-primary)', fontSize: '0.88rem' }}>{r.name}</div>
+                          <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
+                            {formatINR(r.budget)}
+                            {deductedVal > 0 && <strong> → {formatINR(newBudgetAfter)}</strong>}
                           </div>
                         </div>
-
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                           {canAddMore && (
                             <button
                               type="button"
                               onClick={() => quickDeductRemaining(r.name, r.budget)}
-                              style={{
-                                padding: '0.25rem 0.55rem',
-                                borderRadius: '6px',
-                                border: '1px solid var(--border-color)',
-                                background: 'var(--bg-primary)',
-                                color: 'var(--text-primary)',
-                                fontSize: '0.75rem',
-                                fontWeight: 600,
-                                cursor: 'pointer',
-                                whiteSpace: 'nowrap'
-                              }}
+                              style={{ padding: '0.22rem 0.5rem', borderRadius: '5px', border: '1px solid var(--border-color)', background: 'var(--bg-primary)', color: 'var(--text-primary)', fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer' }}
                             >
                               -{formatINR(Math.min(r.budget - deductedVal, remainingToDeduct))}
                             </button>
@@ -1245,26 +860,15 @@ export function BudgetPlanner({
                             step="100"
                             value={deductedVal || ''}
                             placeholder="0"
-                            onChange={(e) =>
-                              setDeductionForSource(r.name, parseFloat(e.target.value), r.budget)
-                            }
-                            style={{
-                              width: '88px',
-                              padding: '0.35rem 0.5rem',
-                              borderRadius: '6px',
-                              border: '1px solid var(--border-color)',
-                              textAlign: 'right',
-                              fontWeight: 600,
-                              fontSize: '0.85rem'
-                            }}
+                            onChange={(e) => setDeductionForSource(r.name, parseFloat(e.target.value), r.budget)}
+                            style={{ width: '82px', padding: '0.3rem 0.45rem', borderRadius: '6px', border: '1px solid var(--border-color)', textAlign: 'right', fontWeight: 600, fontSize: '0.84rem' }}
                           />
                         </div>
                       </div>
-
                       {wouldBeUnderSpent && (
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.74rem', color: '#b45309' }}>
-                          <AlertTriangle size={13} />
-                          <span>New limit ({formatINR(newBudgetAfter)}) is below already-spent ({formatINR(r.spent)})</span>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.72rem', color: '#b45309', marginTop: '0.25rem' }}>
+                          <AlertTriangle size={12} />
+                          <span>Below already spent ({formatINR(r.spent)})</span>
                         </div>
                       )}
                     </div>
@@ -1272,29 +876,11 @@ export function BudgetPlanner({
                 })}
             </div>
 
-            {/* Modal Footer */}
-            <div
-              style={{
-                padding: '1rem 1.5rem',
-                borderTop: '1px solid var(--border-color)',
-                display: 'flex',
-                justifyContent: 'flex-end',
-                gap: '0.75rem',
-                background: 'var(--bg-primary)'
-              }}
-            >
+            <div style={{ padding: '0.9rem 1.5rem', borderTop: '1px solid var(--border-color)', display: 'flex', justifyContent: 'flex-end', gap: '0.6rem', background: 'var(--bg-primary)' }}>
               <button
                 type="button"
                 onClick={() => setRebalance(null)}
-                style={{
-                  padding: '0.6rem 1.1rem',
-                  borderRadius: '8px',
-                  border: '1px solid var(--border-color)',
-                  background: '#ffffff',
-                  color: 'var(--text-primary)',
-                  fontWeight: 500,
-                  cursor: 'pointer'
-                }}
+                style={{ padding: '0.5rem 1rem', borderRadius: '8px', border: '1px solid var(--border-color)', background: '#fff', color: 'var(--text-primary)', fontSize: '0.85rem', cursor: 'pointer' }}
               >
                 Cancel
               </button>
@@ -1303,13 +889,9 @@ export function BudgetPlanner({
                 className="btn"
                 disabled={remainingToDeduct !== 0}
                 onClick={handleConfirmRebalance}
-                style={{
-                  opacity: remainingToDeduct !== 0 ? 0.5 : 1,
-                  cursor: remainingToDeduct !== 0 ? 'not-allowed' : 'pointer'
-                }}
+                style={{ padding: '0.5rem 1rem', fontSize: '0.85rem', opacity: remainingToDeduct !== 0 ? 0.5 : 1 }}
               >
-                <Check size={16} />
-                Confirm & Rebalance
+                Confirm
               </button>
             </div>
           </div>
