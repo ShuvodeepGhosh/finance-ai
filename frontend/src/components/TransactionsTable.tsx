@@ -110,11 +110,14 @@ export function TransactionsTable({
     return result;
   }, [transactions, selectedCategory, searchQuery]);
 
-  // Grouped transactions for Merchant View (includes search filtering)
+  // Grouped transactions for Merchant View (includes category and search filtering)
   const groupedByMerchant = useMemo(() => {
     const groups: { [merchant: string]: { transactions: Transaction[]; totalSpent: number; currentCategory: string } } = {};
     
     let list = transactions;
+    if (selectedCategory !== 'All') {
+      list = list.filter(t => t.category === selectedCategory);
+    }
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();
       list = list.filter(t => 
@@ -140,7 +143,7 @@ export function TransactionsTable({
       merchant,
       ...details
     })).sort((a, b) => b.totalSpent - a.totalSpent);
-  }, [transactions, searchQuery]);
+  }, [transactions, selectedCategory, searchQuery]);
 
   // Compute pagination bounds based on current view mode
   const totalPages = useMemo(() => {
@@ -367,27 +370,25 @@ export function TransactionsTable({
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            {viewMode === 'list' && (
-              <select 
-                value={selectedCategory} 
-                onChange={handleCategoryChange}
-                style={{ 
-                  background: 'var(--bg-secondary)', 
-                  border: '1px solid var(--border-color)', 
-                  color: 'var(--text-primary)', 
-                  padding: '0.4rem 0.8rem', 
-                  borderRadius: '6px', 
-                  fontSize: '0.85rem',
-                  cursor: 'pointer',
-                  outline: 'none'
-                }}
-              >
-                <option value="All">All Categories</option>
-                {allCategoriesList.map(cat => (
-                  <option key={cat} value={cat}>{cat}</option>
-                ))}
-              </select>
-            )}
+            <select 
+              value={selectedCategory} 
+              onChange={handleCategoryChange}
+              style={{ 
+                background: 'var(--bg-secondary)', 
+                border: '1px solid var(--border-color)', 
+                color: 'var(--text-primary)', 
+                padding: '0.4rem 0.8rem', 
+                borderRadius: '6px', 
+                fontSize: '0.85rem',
+                cursor: 'pointer',
+                outline: 'none'
+              }}
+            >
+              <option value="All">All Categories</option>
+              {allCategoriesList.map(cat => (
+                <option key={cat} value={cat}>{cat}</option>
+              ))}
+            </select>
             <span style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
               {viewMode === 'list' 
                 ? (selectedCategory === 'All' && !searchQuery
