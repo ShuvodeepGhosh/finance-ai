@@ -2,7 +2,8 @@ import { useState } from 'react';
 import axios from 'axios';
 import { UploadSection } from './components/UploadSection';
 import { SummaryCards } from './components/SummaryCards';
-import { CategoryExpensesChart, CashFlowTrendChart, BudgetTrackerCard } from './components/ChartsSection';
+import { CategoryExpensesChart, CashFlowTrendChart } from './components/ChartsSection';
+import { BudgetPlanner, autoCalculateBudgetsFromSalary } from './components/BudgetPlanner';
 import { Layout } from './components/Layout';
 import { TransactionsTable } from './components/TransactionsTable';
 import type { Transaction } from './components/TransactionsTable';
@@ -18,6 +19,14 @@ function App() {
   const [fileName, setFileName] = useState('');
   const [activeTab, setActiveTab] = useState<'dashboard' | 'transactions'>('dashboard');
   const [customCategories, setCustomCategories] = useState<string[]>([]);
+  const [inHandSalary, setInHandSalary] = useState<number>(() => {
+    try {
+      const saved = localStorage.getItem('finance_inhand_salary');
+      return saved ? parseFloat(saved) || 0 : 0;
+    } catch {
+      return 0;
+    }
+  });
   const [budgets, setBudgets] = useState<Record<string, number>>(() => {
     try {
       const saved = localStorage.getItem('finance_budgets');
@@ -27,17 +36,18 @@ function App() {
     }
   });
 
-  const handleUpdateBudget = (category: string, limit: number) => {
-    setBudgets(prev => {
-      const updated = { ...prev };
-      if (limit <= 0) {
-        delete updated[category];
-      } else {
-        updated[category] = limit;
-      }
-      localStorage.setItem('finance_budgets', JSON.stringify(updated));
-      return updated;
-    });
+  const handleReplaceBudgets = (newBudgets: Record<string, number>) => {
+    setBudgets(newBudgets);
+    localStorage.setItem('finance_budgets', JSON.stringify(newBudgets));
+  };
+
+  const handleSetSalary = (salary: number, autoAllocate = false) => {
+    setInHandSalary(salary);
+    localStorage.setItem('finance_inhand_salary', salary.toString());
+    if (autoAllocate && salary > 0 && categoryData.length > 0) {
+      const calculated = autoCalculateBudgetsFromSalary(salary, categoryData, 20);
+      handleReplaceBudgets(calculated);
+    }
   };
 
   // Real data state
@@ -118,6 +128,10 @@ function App() {
       setTransactions(transactions);
       setInsights(insights);
 
+      if (inHandSalary > 0 && Object.keys(budgets).length === 0 && categoryData?.length > 0) {
+        handleReplaceBudgets(autoCalculateBudgetsFromSalary(inHandSalary, categoryData, 20));
+      }
+
       setHasData(true);
     } catch (err: any) {
       setError(err.message || "Failed to upload and analyze the file.");
@@ -171,6 +185,10 @@ function App() {
       setCategoryData(categoryData);
       setTransactions(transactions);
       setInsights(insights);
+
+      if (inHandSalary > 0 && Object.keys(budgets).length === 0 && categoryData?.length > 0) {
+        handleReplaceBudgets(autoCalculateBudgetsFromSalary(inHandSalary, categoryData, 20));
+      }
 
       setHasData(true);
       setMappingRequired(false);
@@ -451,17 +469,19 @@ function App() {
               <>
                 {summaryData && <SummaryCards data={summaryData} transactionsCount={transactions.length} />}
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(380px, 1fr))', gap: '1.5rem' }}>
-                  <CategoryExpensesChart
-                    categoryData={categoryData}
-                    transactions={transactions}
-                  />
-                  <BudgetTrackerCard
-                    categoryData={categoryData}
-                    budgets={budgets}
-                    onUpdateBudget={handleUpdateBudget}
-                  />
-                </div>
+                <BudgetPlanner
+                  categoryData={categoryData}
+                  inHandSalary={inHandSalary}
+                  detectedIncome={summaryData?.totalIncome || 0}
+                  budgets={budgets}
+                  onSetSalary={handleSetSalary}
+                  onReplaceBudgets={handleReplaceBudgets}
+                />
+
+                <CategoryExpensesChart
+                  categoryData={categoryData}
+                  transactions={transactions}
+                />
 
                 <div className="main-grid" style={{ opacity: recalculating ? 0.6 : 1, transition: 'opacity 0.2s ease-in-out' }}>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
